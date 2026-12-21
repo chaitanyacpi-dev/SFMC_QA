@@ -184,7 +184,7 @@ Status (2026-12-21): Pass 77, Fail 4 (TC_LEAD_010 DEF-01; TC_NAV_007 DEF-02; TC_
 | Playwright MCP browser (Chrome for Testing 160) | Installed 2026-12-13 (`npx @playwright/mcp install-browser chrome-for-testing`) |
 | Playwright MCP | Working. The persistent profile keeps the login session, but it expires overnight (logged in again 2026-12-21 without a code) |
 | Login | `ADMIN_USER` / `ADMIN_PASS` are in the git-ignored `.env` (since 2026-12-15). MCP browser: two pages (username, then password), then click "Remind Me Later" on the phone page; it may ask for a verification code at the next login. Automation logs in by itself (see phase 7) |
-| Git | Git for Windows 2.56.1 installed 2026-12-21 (winget). Not a repository yet; `.gitignore` extended (Excel lock files, Python cache, logs, playwright-report). Still to do before a push: `git config --global user.name/user.email`, create an empty private remote repository, decide whether `05_Execution`/`06_Reports` output is committed, copy the user-level agents/skills into `.claude\` if the team needs them |
+| Git | Git 2.56.1 and GitHub CLI 2.108 installed 2026-12-21. Repository pushed 2026-12-21 to the **private** GitHub repo `chaitanyacpi-dev/SFMC_QA` (branch `main`, first commit 63df12a, 78 files). Git-ignored: `.env`, `.auth/`, `node_modules`, `mcp_tmp`, backups, `05_Execution/screenshots/`, `06_Reports/history/` and `06_Reports/Test_Execution_Report.*` (user's choice: code, test cases and run results only). The user-level agents and skills (`%USERPROFILE%\.claude\`) are not in the repo. To push later changes: `git add -A`, `git commit -m "..."`, `git push` |
 
 **Verification-code options (discussed 2026-12-13):**
 1. Trusted IP range (Setup → Network Access)
