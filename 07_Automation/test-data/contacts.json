@@ -1,0 +1,33 @@
+{
+  "TC_CON_002": {
+    "object": "ConPriv"
+  },
+  "TC_CON_003": {
+    "firstName": "QA",
+    "fieldErrorLabel": "Last Name",
+    "fieldError": "Complete this field."
+  },
+  "TC_CON_004": {
+    "managerObject": "ConMgr",
+    "reportObject": "ConRep"
+  },
+  "TC_CON_005": {
+    "object": "ConDel",
+    "title": "QA Title Edited",
+    "confirmation": "Are you sure you want to delete this contact?",
+    "toastTemplate": "Contact \"{name}\" was deleted."
+  },
+  "TC_CON_006": {
+    "object": "ConEml",
+    "email": "qa.contact.example.com",
+    "fieldError": "Enter a valid email address, such as name@email.com."
+  },
+  "TC_CON_007": {
+    "object": "ConBd",
+    "values": [
+      "31/02/2020",
+      "abc"
+    ],
+    "fieldError": "Your entry does not match the allowed format"
+  }
+}

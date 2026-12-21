@@ -1,0 +1,86 @@
+[
+  {
+    "tc_id": "TC_ACC_004",
+    "run": "run_acc_2026-12-15",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "Source: requirement REQ-013, no SRS: 'Picklists Type, Industry, Rating as configured.' The expected list is marked as assumed (Q-01). Reproduced 2026-12-21 (New Account form, cancelled, no save): Type offers --None--, Prospect, Customer - Direct, Customer - Channel, Channel Partner / Reseller, Installation Partner, Technology Partner, Other. 'Channel Partner / Reseller' is one value, which is the standard Salesforce Account Type list. The app matches its configuration; the TC split the value into two.",
+    "tc_correction": {
+      "Expected Result": "Type offers --None-- and these 7 values in this order: Prospect, Customer - Direct, Customer - Channel, Channel Partner / Reseller, Installation Partner, Technology Partner, Other."
+    },
+    "po_query": null
+  },
+  {
+    "tc_id": "TC_ACC_009",
+    "run": "run_acc_2026-12-15",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "Source: requirement REQ-014, no SRS: 'Account supports Parent Account (hierarchy), Billing/Shipping address, ...'. Not marked as assumed (review fix F-16). State and Country are picklists in this org, so 'CA' and 'USA' cannot be typed. The TC data already says to choose California / United States, but the expected result still quotes 'CA' and 'USA' on one line. Re-checked 2026-12-21 on QA_AccAddr_15122015: Billing '1 Test St' / 'Testville, California 90001' / 'United States'; Shipping '2 Ship Rd' / 'Shipton, California 90002' / 'United States'. Every entered value is stored and shown; only the display format differs from the TC text.",
+    "tc_correction": {
+      "Test Steps": "1. Accounts > New: Account Name QA_AccAddr_<ts>.\n2. Billing Address: Country United States, Street 1 Test St, City Testville, State/Province California, Zip 90001.\n3. Shipping Address: Country United States, Street 2 Ship Rd, City Shipton, State/Province California, Zip 90002.\n4. Save and open the Details tab.",
+      "Test Data": "Account: QA_AccAddr_<ts>; fictitious addresses. State/Province and Country are picklists: choose the Country before the State.",
+      "Expected Result": "Billing Address shows three lines: '1 Test St', 'Testville, California 90001', 'United States'. Shipping Address shows '2 Ship Rd', 'Shipton, California 90002', 'United States'."
+    },
+    "po_query": null
+  },
+  {
+    "tc_id": "TC_ACC_011",
+    "run": "run_acc_2026-12-15",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "Source: requirement REQ-013, no SRS. It covers create/edit/delete, not duplicates. The expected result is marked as assumed (Q-05). In Setup (read only), the Standard Account Duplicate Rule is active and uses the Standard Account Matching Rule; this org does not show that rule's criteria. Reproduced 2026-12-21 in New Account forms that were cancelled, never saved: (a) name only (QA_AccDup_15122017, also QA_AccFull_15122004): no alert; (b) name + Phone 5559876543, then also + Website http://www.example.com (both as on QA_AccFull_15122004): no alert; (c) a fresh form with name + Billing Street 1 Test St + Billing City Testville (as on QA_AccFull_15122004): alert 'Similar Records Exist' / 'This record looks like an existing record. Make sure to check any potential duplicate records before saving.' / 'View Duplicates'. The alert text also differs from the TC ('It looks like you're creating a duplicate'). Earlier runs show the save is allowed with the alert showing. The app behaves like the standard rule; the TC assumed that a name-only match is enough. Not proven that the name is part of the match in (c), because other QA_ Accounts share that address. The correction uses an address unique to the run so that only the setup Account can match. Confirm on the re-run.",
+    "tc_correction": {
+      "Test Steps": "1. Setup: Accounts > New: Account Name QA_AccDup_<ts>, Billing Street <ts> Dup St, Billing City Dupville; Save.\n2. Accounts > New: Account Name QA_AccDup_<ts>, Billing Street <ts> Dup St, Billing City Dupville; press Tab to leave the City field.\n3. Click View Duplicates, then close the window.\n4. Click Save.",
+      "Test Data": "Account: QA_AccDup_<ts> (twice); Billing Street <ts> Dup St and Billing City Dupville (twice)",
+      "Expected Result": "Step 2: a 'Similar Records Exist' alert is shown with the text 'This record looks like an existing record. Make sure to check any potential duplicate records before saving.' and a View Duplicates link. Step 3: the window lists the Account from step 1. Step 4: the second Account is saved (alert only, no block; confirm Q-05)."
+    },
+    "po_query": "Addition to Q-05: should a new Account that only has the same name as an existing Account be flagged as a possible duplicate? Today the standard duplicate rule shows no alert for a name-only match; it warns when more fields also match (seen with name + billing street + city), and it never blocks the save."
+  },
+  {
+    "tc_id": "TC_CHAT_002",
+    "run": "run_chat_2026-12-21",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "Source: requirement REQ-024, no SRS: 'User can post to Chatter and comment on/like a post.' Not marked as assumed. Reproduced read only on post 'QA Chatter post 21121550' (0D5bm00001585f3CAA): the post shows 'Liked' (title 'Unlike'), '1 comment', '1 view' and the comment 'QA comment 21121550'. No like count or 'You like this' text is anywhere in the page. The like and the comment work as the requirement states; 'Like count shows 1' is an assumption about the UI. How likes from other users are shown was not tested; that needs a second user (Q-06). Nothing was liked or commented in triage.",
+    "tc_correction": {
+      "Test Steps": "1. Click Like on the post, then reload the page.\n2. Add a comment and submit.",
+      "Test Data": "Comment: QA comment <ts>",
+      "Expected Result": "Step 1: the Like button changes to 'Liked' and is still 'Liked' after the reload. Step 2: the comment appears under the post with the user name and time, and the post shows '1 comment'."
+    },
+    "po_query": null
+  },
+  {
+    "tc_id": "TC_LEAD_010",
+    "run": "run_rerun_2026-12-21",
+    "classification": "Product defect",
+    "defect_id": "DEF-01",
+    "severity": "Minor",
+    "reason": "Source: requirement REQ-009, no SRS: 'Lead field formats are validated: Email, Annual Revenue (currency), No. of Employees (number).' The 18-digit limit comes from the app's own error text and the field metadata, not from REQ-009. The re-run of the corrected TC confirms DEF-01 with no new behaviour: B (17 digits) changes to ...568 and is saved changed; C (18 digits, 999999999999999999) becomes $1,000,000,000,000,000,000 and is refused as too large; D behaves as expected. Triage (no save) added only the full error text and the fact that the field is exact while focused and changes when it loses focus; 100000000000000000 stays exact. DEF-01 was updated; no new defect was created. The expected result is still right while the field claims 18 digits. If the PO accepts the limitation (DEF-01 query), change it then. The TC stays Fail while DEF-01 is open.",
+    "tc_correction": null,
+    "po_query": "Still open from DEF-01: what is the largest Annual Revenue the business needs on a Lead? The field says it accepts 18 digits, but numbers above 9,007,199,254,740,991 are changed on entry without a warning, and 999999999999999999 cannot be saved. Is this acceptable as a platform limitation, or should a lower maximum be enforced?"
+  },
+  {
+    "tc_id": "TC_LEAD_024",
+    "run": "run_rerun_2026-12-21",
+    "classification": "Environment / flaky (could not reproduce)",
+    "defect_id": "OBS-06",
+    "severity": "Minor",
+    "reason": "Source: requirement REQ-012, no SRS: '...converted lead is no longer editable/listed as open.' The executor's screenshot does show a Lead edit form (Lead Owner, Company) at /lightning/r/Lead/00Qbm000011LmjhEAC/edit for the converted Lead. In triage, 6 of 6 tries redirected to the Contact edit form ('Contact Owner', /lightning/r/Contact/.../edit): direct load, view then edit, and in-app navigation, for that Lead and for a Lead converted by the triage just before (QA_LeadConvT_21122210). Every form was cancelled; nothing was saved. Whether Save would be refused is untested. In Setup (read only), the System Administrator profile has 'View and Edit Converted Leads' = Not Checked, so the platform would most likely refuse the save; permission sets were not checked. Steps 1 and 3 pass. Not a product defect on this evidence; logged as OBS-06 so that a recurrence can be matched. The TC text is right; re-run it.",
+    "tc_correction": null,
+    "po_query": null
+  },
+  {
+    "tc_id": "TC_NAV_007",
+    "run": "run_rerun_2026-12-21",
+    "classification": "Product defect",
+    "defect_id": "DEF-02",
+    "severity": "Major",
+    "reason": "Source: requirement REQ-005, no SRS: 'Home page shows Quarterly Performance (Closed, Open >70%, Goal with Edit Goal).' The invalid-input part of the expected result is marked as assumed (Q-01), but this failure is in step 1 (a valid 50000). Reproduced in triage (3 of 3 tries on 2026-12-21): 'Goal is not saved because of an internal error. Try again later.' The network traffic shows the cause, so this is not a transient fault: Save creates a new TodayGoal record and the server refuses it with DUPLICATE_VALUE (UserId already has goal record 0Jzbm000000habJCAQ). Home loads that record with Value null; it was last modified 2026-12-15 21:53:35 UTC, when the goal was cleared after the earlier run. Once a goal is cleared, no new goal can be saved, and no UI workaround was found. Step 2 ('Enter a valid numeric value.') passes. The TC is right. GOAL is '--' at the end (nothing was saved).",
+    "tc_correction": null,
+    "po_query": null
+  }
+]

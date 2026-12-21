@@ -1,0 +1,15 @@
+[
+  {
+    "tc_id": "TC_LEAD_010",
+    "classification": "Product defect",
+    "defect_id": "DEF-01",
+    "severity": "Minor",
+    "reason": "Reproduced. Typed values above about 9.007E15 can be changed before saving: 12345678901234567 was stored as 12345678901234568 with no warning, and 999999999999999999 became 1E18 and was refused. The 19-digit part of the TC passes. Minor because only values above 9 quadrillion are affected and the changed number is visible in the field before Save. The 18-digit limit is the app's own, not in REQ-009, so the PO may accept this as a platform limitation. The saved 1E17 value on QA_LeadRev18_15122108 displays correctly as $100,000,000,000,000,000.",
+    "tc_correction": {
+      "Test Steps": "1. Leads > New; fill Last Name QA_LeadRev_<ts> and Company QA_Co_<ts>.\n2. Enter Annual Revenue value A, press Tab, Save; reload the Lead and read Annual Revenue on Details.\n3. Edit the Lead, enter value B, press Tab, Save; reload and read Annual Revenue.\n4. Edit the Lead, enter value C, press Tab, Save; if it saves, reload and read Annual Revenue.\n5. Edit the Lead, enter value D, press Tab, Save; then Cancel.",
+      "Test Data": "A: 1234567890123456 (16 digits)\nB: 12345678901234567 (17 digits)\nC: 999999999999999999 (18 digits)\nD: 9999999999999999999 (19 digits)",
+      "Expected Result": "A, B and C save, and Details shows exactly the number typed. D is not saved; an error says the number is too large and to enter no more than 18 digits and 0 decimal places."
+    },
+    "po_query": "What is the largest Annual Revenue the business needs on a Lead? The field says it accepts 18 digits, but numbers above 9,007,199,254,740,991 can be changed on entry without a warning (DEF-01). Is this acceptable as a platform limitation, or should a lower maximum be enforced, for example with a validation rule?"
+  }
+]

@@ -1,0 +1,93 @@
+{
+ "run": {
+  "id": "run_rerun_2026-12-21",
+  "date": "2026-12-21",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "TC_LEAD_010, TC_LEAD_024, TC_LEAD_025, TC_NAV_007 (re-run of corrected TCs)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_LEAD_010",
+   "status": "Fail",
+   "actual": "Lead QA_LeadRev_21121552 (Company QA_Co_21121552) created with A. Values typed on the keyboard into Annual Revenue, then Tab, Save, reload, Details tab. A (1234567890123456): saved, Details shows $1,234,567,890,123,456 (exact). B (12345678901234567): after Tab the field already changed to 12345678901234568; saved ('Lead was saved.'); Details after reload shows $12,345,678,901,234,568 (NOT the number typed, last digit 7 became 8). C (999999999999999999): after Tab the field changed to $1,000,000,000,000,000,000 (19 digits); Save blocked, not saved, error 'Annual Revenue: value outside of valid range on numeric field: the number 1000000000000000000 is too large; please enter a value with no more than 18 digits and 0 decimal places'; Details after cancel and reload still shows B's $12,345,678,901,234,568. D (9999999999999999999): after Tab the field changed to $10,000,000,000,000,000,000; Save blocked, not saved, error 'Annual Revenue: value outside of valid range on numeric field: the number 10000000000000000000 is too large; please enter a value with no more than 18 digits and 0 decimal places'; Cancel; Details still $12,345,678,901,234,568.",
+   "remarks": "Fail because B was saved changed (last digit rounded) and C was not saved (expected: saved exactly). Matches product defect DEF-01 (large Annual Revenue values are changed on entry; here from 17 digits, the value rounds like a double precision number). D behaves as expected apart from the wording (message says 'too large; please enter a value with no more than 18 digits and 0 decimal places'). One extra non-faithful attempt: setting the field with Playwright fill (not keyboard) turned B into 1.2345678901234561E+32 on Tab; not used for the result, never saved. Final value of the lead's Annual Revenue is B's changed value.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_010_rerun.png"
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "status": "Fail",
+   "actual": "Setup: created Lead QA_LeadConv_21121552 (Company QA_ConvCo_21121552), Lead Id 00Qbm000011LmjhEAC (https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Lead/00Qbm000011LmjhEAC/view), converted with Create New Account/Contact/Opportunity, status 'Closed - Converted'; dialog 'Your lead has been converted' showed Account QA_ConvCo_21121552, Contact QA_LeadConv_21121552, Opportunity QA_ConvCo_21121552-. Step 1: opening /lightning/r/Lead/00Qbm000011LmjhEAC/view redirected to /lightning/r/Contact/003bm00002G2nP0AAJ/view (title 'QA_LeadConv_21121552 | Contact | Salesforce'); page links to Account QA_ConvCo_21121552 (001bm00003Uiz9uAAB) and Opportunity QA_ConvCo_21121552- (006bm00000dbDpRAAU); no Lead page. Step 2: opening /lightning/r/Lead/00Qbm000011LmjhEAC/edit did NOT redirect: URL stayed /lightning/r/Lead/00Qbm000011LmjhEAC/edit?count=1, page title 'Edit QA_LeadConv_21121552 | Salesforce', and the form shows 'Lead Owner' (no 'Contact Owner'), i.e. a Lead edit form opened for the converted lead. Cancelled without saving (no changes made). Step 3: All Open Leads, Search this list 'QA_LeadConv_21121552': '0 items', lead not listed.",
+   "remarks": "Steps 1 and 3 as expected; step 2 differs from the expected result (Lead edit form opens for the converted lead instead of the Contact form). Screenshots: TC_LEAD_024_rerun.png (step 2 edit form), TC_LEAD_024_rerun_step1.png, TC_LEAD_024_rerun_step3.png. Setup (TC_LEAD_021 steps) done by this run; the Lead page used the Lead/<id>/view URL form.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_024_rerun.png"
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "status": "Pass",
+   "actual": "Step 1: Lead QA_LeadDup_21121552 (Company QA_DupCo_21121552, Email qa.leaddup.21121552@example.com) saved (00Qbm000011Ln1REAS). Step 2: second New Lead with same values, Tab out of Email: alert text 'Similar Records Exist This record looks like an existing record. Make sure to check any potential duplicate records before saving.' with link 'View Duplicates'. Step 3: View Duplicates window ('The record you're about to create looks like a duplicate. Open an existing record instead?', LEAD (1)) lists QA_LeadDup_21121552 / QA_DupCo_21121552 / qa.leaddup.21121552@example.com, Open - Not Contacted; closed with the X. Step 4: Save: toast 'Lead \"QA_LeadDup_21121552\" was created.' and the record page opened (00Qbm000011Ln4fEAC); two leads with the same name now exist.",
+   "remarks": "Alert only, no block (as expected; Q-05 still to confirm). Screenshots: TC_LEAD_025_rerun.png (alert), _step3, _step4.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_025_rerun.png"
+  },
+  {
+   "tc_id": "TC_NAV_007",
+   "status": "Fail",
+   "actual": "GOAL before: '--'. Step 1: Edit Goal, field cleared, typed 50000, Save: GOAL briefly showed $50,000 (and the chart goal line appeared) but a modal 'Goal is not saved because of an internal error. Try again later.' then appeared and stayed until closed; after closing it and reloading Home, GOAL shows '--' (the goal was NOT saved). Same result on a second identical attempt (modal appeared within 1.5 s). Step 2: Edit Goal, cleared, typed abc: the field keeps only 'b'; Save: the popover stays open with the message 'Enter a valid numeric value.' (as expected). Step 3: Cancel: GOAL shows '--' (expected $50,000, because step 1 did not persist); after reload still '--'.",
+   "remarks": "Fail at step 1 (goal not saved, internal error modal); steps 2 expected message OK. Step 3 literally differs only because step 1 failed. DOUBTFUL: the internal error may be a transient org problem rather than a product rule (earlier runs saved 50000); it repeated twice. Goal value before: '--'; after: '--' (nothing was saved, so no restore was needed; verified after reload). The Edit Goal control is a popover with a text input (class slds-input), not a dialog. Screenshots: TC_NAV_007_rerun.png (step 2 message), _step1.png, _internalerror.png.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_007_rerun.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_LEAD_010",
+   "object": "Lead",
+   "name": "QA_LeadRev_21121552",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Lead/00Qbm000011LmLVEA0/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "object": "Lead (converted)",
+   "name": "QA_LeadConv_21121552",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Lead/00Qbm000011LmjhEAC/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "object": "Account",
+   "name": "QA_ConvCo_21121552",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/001bm00003Uiz9uAAB/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "object": "Contact",
+   "name": "QA_LeadConv_21121552",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002G2nP0AAJ/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "object": "Opportunity",
+   "name": "QA_ConvCo_21121552-",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/006bm00000dbDpRAAU/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "object": "Lead",
+   "name": "QA_LeadDup_21121552 (original)",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/00Qbm000011Ln1REAS/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "object": "Lead",
+   "name": "QA_LeadDup_21121552 (duplicate)",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/00Qbm000011Ln4fEAC/view",
+   "deleted": false
+  }
+ ]
+}

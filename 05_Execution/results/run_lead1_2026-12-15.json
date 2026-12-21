@@ -1,0 +1,121 @@
+{
+ "run": {
+  "id": "run_lead1_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - Leads batch 1 (TC_LEAD_002, 004-012)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_LEAD_002",
+   "status": "Pass",
+   "actual": "Lead QA_LeadFull_15122112 saved (/lightning/r/00Qbm0000114nyjEAA/view). Details tab: Name 'Mr. QA QA_LeadFull_15122112'; Company QA_Co_15122112; Title Manager; Email qa.lead.15122112@example.com; Phone (555) 123-4567; Lead Source Web; Industry Technology; Rating Hot; Annual Revenue $100,000; No. of Employees 50; Website www.example.com; Lead Status Open - Not Contacted; Description 'QA full lead description'; Address shows '1 QA Street QA City, 94000'.",
+   "remarks": "Run out of listed order (after LEAD_011) for efficiency. TC data lists no Address/Description values although steps ask for them; I entered Street 1 QA Street, City QA City, Zip 94000, Description. State and Country were not set (Country is a picklist; my fill did not apply), so the address shows without them: address state/country not checked. Save toast not captured. Console: known toast 'label' error.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_002.png"
+  },
+  {
+   "tc_id": "TC_LEAD_004",
+   "status": "Pass",
+   "actual": "Save blocked, modal stayed open at /lightning/o/Lead/new. Company field showed 'Complete this field.'",
+   "remarks": "Last Name used QA_Lead_15122105 (entered in same form session as LEAD_005). No record created.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_004.png"
+  },
+  {
+   "tc_id": "TC_LEAD_005",
+   "status": "Pass",
+   "actual": "With Lead Status set to --None--, Save blocked; Lead Status showed 'Complete this field.' and popover 'We hit a snag. Review the following fields: Lead Status'. No record created.",
+   "remarks": "Expected result assumed (Q-01) - matched. Executed first, in the same open form as LEAD_006/007.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_005.png"
+  },
+  {
+   "tc_id": "TC_LEAD_006",
+   "status": "Pass",
+   "actual": "Lead Status options: --None--, Open - Not Contacted, Working - Contacted, Closed - Converted, Closed - Not Converted. Default shown on new form: Open - Not Contacted.",
+   "remarks": "Expected result assumed (Q-01) - matched.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_006.png"
+  },
+  {
+   "tc_id": "TC_LEAD_007",
+   "status": "Pass",
+   "actual": "Lead Source: --None--, Web, Phone Inquiry, Partner Referral, Purchased List, Other. Rating: --None--, Hot, Warm, Cold. Salutation: --None--, Mr., Ms., Mrs., Dr., Prof., Mx.",
+   "remarks": "Expected result assumed (Q-01) - matched. Screenshot shows the Lead Source list open; the other lists were read from the DOM.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_007.png"
+  },
+  {
+   "tc_id": "TC_LEAD_008",
+   "status": "Pass",
+   "actual": "Save blocked; Email field showed 'Enter a valid email address, such as name@email.com.'; popover listed Email. Not saved.",
+   "remarks": "",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_008.png"
+  },
+  {
+   "tc_id": "TC_LEAD_009",
+   "status": "Pass",
+   "actual": "Typed 'fifty' in No. of Employees; Save blocked with 'Enter a valid numeric value.' on the field; popover listed No. of Employees. Not saved.",
+   "remarks": "An earlier attempt typed char by char left the field showing only 't' (same error); repeated with fill('fifty') and the full value was confirmed.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_009.png"
+  },
+  {
+   "tc_id": "TC_LEAD_010",
+   "status": "Fail",
+   "actual": "19 digits (9999999999999999999): blocked with 'Annual Revenue: value outside of valid range on numeric field: the number 1E+37 is too large; please enter a value with no more than 18 digits and 0 decimal places' (not saved). 18 digits (999999999999999999): NOT saved; error 'the number 1000000000000000000 is too large; please enter a value with no more than 18 digits and 0 decimal places' - the UI rounded the value to 1E18 (19 digits) before submit.",
+   "remarks": "Part 1 of expected (18 digits saves) failed with the TC's exact data; likely JavaScript number precision in the Lightning currency field (values above 2^53 lose precision) - possible defect or TC data limitation, triager to decide. As an extra check, 100000000000000000 (18 digits, 1E17) saved: QA_LeadRev18_15122108 (00Qbm0000114naXEAQ). Saved value display on Details not re-checked. Screenshot shows the 19-digit error.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_010.png"
+  },
+  {
+   "tc_id": "TC_LEAD_011",
+   "status": "Pass",
+   "actual": "80 chars (QA_ + 77 A) saved: /lightning/r/00Qbm0000114ngzEAA/view, record title length 80. 81 chars typed: field value truncated to 80 (does not accept the 81st char); saved as 80-char lead 00Qbm0000114nlpEAA, no error.",
+   "remarks": "Deviation: used 'QA_' + A's so the record follows the QA_ pattern (TC data says all 'A'). Screenshot TC_LEAD_011.png is the 81-char attempt result; TC_LEAD_011_80.png is the 80-char save.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_011.png"
+  },
+  {
+   "tc_id": "TC_LEAD_012",
+   "status": "Pass",
+   "actual": "Edited QA_Lead_13121120 via Show more actions > Edit: Rating --None-- to Warm, Lead Status to Working - Contacted. After save the path current step = 'Working - Contacted'; Details tab: Lead Status Working - Contacted, Rating Warm. Toast: 'Lead \"QA_Lead_13121120\" was saved.'",
+   "remarks": "Toast was missed on the first save, so I opened Edit again and saved with no further changes and captured the toast then (screenshot is from that second save). Edit is not a visible button on the page (Guidance Center panel covered the top-right actions; I closed the panel); Edit is under the Show more actions menu. TC_LEAD_001 lead modified (Rating Warm, status Working - Contacted).",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_012.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_LEAD_010",
+   "object": "Lead",
+   "name": "QA_LeadRev18_15122108",
+   "id_or_url": "/lightning/r/00Qbm0000114naXEAQ/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_011",
+   "object": "Lead",
+   "name": "QA_ + 77 x A (80 chars)",
+   "id_or_url": "/lightning/r/00Qbm0000114ngzEAA/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_011",
+   "object": "Lead",
+   "name": "QA_ + 77 x A (80 chars, from 81-char attempt, Company QA_Co_15122110B)",
+   "id_or_url": "/lightning/r/00Qbm0000114nlpEAA/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_002",
+   "object": "Lead",
+   "name": "QA_LeadFull_15122112",
+   "id_or_url": "/lightning/r/00Qbm0000114nyjEAA/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_012",
+   "object": "Lead (modified, existing)",
+   "name": "QA_Lead_13121120",
+   "id_or_url": "/lightning/r/Lead/00Qbm000010noO9EAI/view",
+   "deleted": false
+  }
+ ]
+}

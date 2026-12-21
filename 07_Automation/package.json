@@ -1,0 +1,20 @@
+{
+  "name": "sfmc-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright (JavaScript, Page Object Model) regression suite for the SFMC QA project - Salesforce Developer Edition, Lightning app 'Marketing CRM Classic'.",
+  "scripts": {
+    "login": "node login.js",
+    "record:smoke": "node record.js --label=smoke --grep @smoke",
+    "record:regression": "node record.js --label=regression --project=ui",
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:unit": "playwright test -c playwright.unit.config.js",
+    "test:headed": "playwright test --project=ui --headed",
+    "report": "playwright show-report playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

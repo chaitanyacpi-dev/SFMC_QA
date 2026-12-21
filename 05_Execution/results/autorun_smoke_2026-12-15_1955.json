@@ -1,0 +1,134 @@
+{
+ "run": {
+  "id": "autorun_smoke_2026-12-15_1955",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium (Playwright 1.66.0)",
+  "tool": "Playwright Test (automated)",
+  "executed_by": "Playwright automation suite 07_Automation",
+  "scope": "Automated smoke run: 10 TCs, 1 worker(s), 1.8 min",
+  "extra_dirs": [
+   "07_Automation/playwright-report"
+  ],
+  "complete": true,
+  "skipped": [],
+  "tests_without_tc_id": []
+ },
+ "results": [
+  {
+   "tc_id": "TC_ACC_001",
+   "status": "Pass",
+   "actual": "Automated test passed (8.1s): Create Account with Account Name only.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CAMP_001",
+   "status": "Pass",
+   "actual": "Automated test passed (3.2s): Non-marketing user cannot create Campaign (list).",
+   "remarks": "07_Automation/tests/ui/campaign.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_001",
+   "status": "Pass",
+   "actual": "Automated test passed (17.0s): Create Contact linked to an Account.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_001",
+   "status": "Pass",
+   "actual": "Automated test passed (8.2s): Create Lead with required fields only.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_003",
+   "status": "Pass",
+   "actual": "Automated test passed (6.9s): Save Lead with Last Name blank.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_021",
+   "status": "Pass",
+   "actual": "Automated test passed (15.9s): Convert Lead creating Account, Contact and Opportunity.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LGN_001",
+   "status": "Pass",
+   "actual": "Automated test passed (5.3s): Login with valid credentials.",
+   "remarks": "07_Automation/tests/ui/login.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_001",
+   "status": "Pass",
+   "actual": "Automated test passed (2.3s): Navigation bar items are displayed.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_OPP_001",
+   "status": "Pass",
+   "actual": "Automated test passed (14.4s): Create Opportunity with required fields.",
+   "remarks": "07_Automation/tests/ui/opportunity.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_RPT_001",
+   "status": "Pass",
+   "actual": "Automated test passed (22.6s): Create and run a Leads report.",
+   "remarks": "07_Automation/tests/ui/report.spec.js",
+   "screenshot": null
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_ACC_001",
+   "object": "Any",
+   "name": "QA_*_15121953_bcr (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_001",
+   "object": "Any",
+   "name": "QA_*_15121953_fg6 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_001",
+   "object": "Any",
+   "name": "QA_*_15121954_w4o (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_021",
+   "object": "Any",
+   "name": "QA_*_15121954_uzh (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_001",
+   "object": "Any",
+   "name": "QA_*_15121954_5uu (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_RPT_001",
+   "object": "Any",
+   "name": "QA_*_15121954_y5e (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  }
+ ]
+}

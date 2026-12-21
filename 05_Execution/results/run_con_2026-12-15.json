@@ -1,0 +1,100 @@
+{
+ "run": {
+  "id": "run_con_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - Contacts (TC_CON_002 to TC_CON_007)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_CON_002",
+   "status": "Pass",
+   "actual": "Contacts > New, Last Name QA_ConPriv_15122019 only, Save. Record opened at /lightning/r/Contact/003bm00002FenunAAB/view, header QA_ConPriv_15122019. Details tab: Account Name field is blank (label only, no value or link).",
+   "remarks": "Success toast text not captured (no toast visible when read after page settled). One console error on page after save (known toast 'label' error assumed; not inspected).",
+   "screenshot": "05_Execution/screenshots/TC_CON_002.png"
+  },
+  {
+   "tc_id": "TC_CON_003",
+   "status": "Pass",
+   "actual": "Contacts > New, First Name 'QA', Email 'qa.con003@example.com', Last Name empty, Save. Form stayed open (URL stayed /lightning/o/Contact/new?...). Inline field error under Last Name: 'Complete this field.' Popover: 'We hit a snag. Review the following fields: Name'. No toast, no navigation to a record. Closed popover and cancelled; returned to Recently Viewed Contacts list.",
+   "remarks": "Email value qa.con003@example.com was my choice (TC gives only First: QA). Did not search the Contacts list to confirm no record was added; 'nothing saved' is inferred from the form staying open with no navigation/toast. Screenshot was taken with the form and the snag popover open.",
+   "screenshot": "05_Execution/screenshots/TC_CON_003.png"
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "status": "Pass",
+   "actual": "Created QA_ConMgr_15122023 and QA_ConRep_15122023. Edited QA_ConRep_15122023, typed the manager name in Reports To, chose the matching contact option, Save. Record page /lightning/r/Contact/003bm00002FeoinAAB/view, Details tab: Reports To = 'QA_ConMgr_15122023' rendered as a link with href /lightning/r/Contact/003bm00002FeohBAAR/view (the manager contact's record Id).",
+   "remarks": "First attempt was a tool mistake (my option selector hit 'Show more results' and opened the Advanced Search dialog); it was cancelled without saving and the TC was repeated cleanly with new records. The abandoned first-attempt contacts QA_ConMgr_15122021 and QA_ConRep_15122021 are left in the org (listed in data, no Reports To set). Edit opened as a full page (/Contact/<id>/edit), not a modal. Success toast text not captured (none visible when read after save). Did not click the link to open the manager record; verified via href only.",
+   "screenshot": "05_Execution/screenshots/TC_CON_004.png"
+  },
+  {
+   "tc_id": "TC_CON_005",
+   "status": "Pass",
+   "actual": "Created QA_ConDel_15122024 (/lightning/r/Contact/003bm00002FeoqrAAB/view). Edit: Title set to 'QA Title Edited', Save returned to record page; Details tab shows Title = 'QA Title Edited'. Delete from Show more actions > Delete: confirmation dialog 'Delete Contact - Are you sure you want to delete this contact? [Cancel] [Delete]'; clicked Delete. Toast (screenshot): 'Contact \"QA_ConDel_15122024\" was deleted. Undo'. Page moved to Contacts Recently Viewed list.",
+   "remarks": "The edit-save toast was not captured (my toast polling returned nothing after the edit); edit success judged from the saved Title value on Details. Did not re-search for the deleted contact afterwards. Edit opened as a full page, not a modal.",
+   "screenshot": "05_Execution/screenshots/TC_CON_005.png"
+  },
+  {
+   "tc_id": "TC_CON_006",
+   "status": "Pass",
+   "actual": "Contacts > New, Last Name QA_ConEml_15122024, Email 'qa.contact.example.com', Save. Form stayed open (URL stayed /lightning/o/Contact/new?...). Field error under Email: 'Enter a valid email address, such as name@email.com.' Popover: 'We hit a snag. Review the following fields: Email'. No toast, no navigation to a record. Closed popover and cancelled.",
+   "remarks": "Did not search the Contacts list to confirm no QA_ConEml_15122024 record exists; 'not saved' inferred from the form staying open. Record name was never saved so it is not in data.",
+   "screenshot": "05_Execution/screenshots/TC_CON_006.png"
+  },
+  {
+   "tc_id": "TC_CON_007",
+   "status": "Pass",
+   "actual": "Two separate New Contact forms, each with Last Name QA_ConBd_15122026 and Birthdate typed into the text box. Value 1 '31/02/2020': text stayed exactly '31/02/2020' (before and after Save). Save blocked; field error under Birthdate: 'Your entry does not match the allowed format 12/31/2024.'; popover 'We hit a snag. Review the following fields: Birthdate'; form stayed open (URL stayed /lightning/o/Contact/new?...), no toast. Value 2 'abc': text stayed 'abc'; identical error 'Your entry does not match the allowed format 12/31/2024.' and popover 'We hit a snag. Review the following fields: Birthdate'; form stayed open, no toast. Both forms cancelled.",
+   "remarks": "The field error text has the example date '12/31/2024.' appended to the TC's quoted text 'Your entry does not match the allowed format' (the TC text is a prefix of it). The date field did not change typed text by itself. Screenshot TC_CON_007.png is for value 1 (31/02/2020); the screenshot for value 2 was deleted per the one-screenshot rule, its text is recorded above. First attempt for value 1 hit a tool mistake (wrong Birthdate locator, then Save button hidden behind the popover) and was repeated cleanly from a new form; no record was created in any attempt. Did not search the Contacts list to confirm nothing was saved; inferred from the form staying open. Both attempts' last name values were never saved.",
+   "screenshot": "05_Execution/screenshots/TC_CON_007.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_CON_002",
+   "object": "Contact",
+   "name": "QA_ConPriv_15122019",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002FenunAAB/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "object": "Contact",
+   "name": "QA_ConMgr_15122021",
+   "id_or_url": "abandoned first attempt, id not recorded",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "object": "Contact",
+   "name": "QA_ConRep_15122021",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002FeoE9AAJ/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "object": "Contact",
+   "name": "QA_ConMgr_15122023",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002FeohBAAR/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "object": "Contact",
+   "name": "QA_ConRep_15122023",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002FeoinAAB/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_005",
+   "object": "Contact",
+   "name": "QA_ConDel_15122024",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Contact/003bm00002FeoqrAAB/view",
+   "deleted": true
+  }
+ ]
+}

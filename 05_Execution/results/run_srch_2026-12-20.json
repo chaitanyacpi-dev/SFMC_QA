@@ -1,0 +1,93 @@
+{
+ "run": {
+  "id": "run_srch_2026-12-20",
+  "date": "2026-12-20",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "TC_OPP_011, TC_SRCH_001-008"
+ },
+ "results": [
+  {
+   "tc_id": "TC_OPP_011",
+   "status": "Pass",
+   "actual": "Created QA_OppDel_20121527 (Close Date today, Stage Prospecting), record 006bm00000dYQJNAA4. Opened it, clicked Delete and confirmed in the dialog; page left the record. Afterwards the record URL shows 'Unable to load' (record gone) and searching 'QA_OppDel_20121527' in the Opportunities list (Recently Viewed) returns no row.",
+   "remarks": "Toast check: the 'Opportunity was deleted' toast text was NOT captured. My wait selector matched a spinner role=alert and timed out, and by the time I checked the toast was gone. Deletion and removal from the list were verified. Console: 1 error logged on the record page after create (not investigated, possibly known toast 'label' error OBS-01). Re-checked by the main session the same day with its own Opportunity QA_OppDel_20121531b (006bm00000dYQrFAAW): the confirmation said \"Are you sure you want to delete this opportunity?\"; the toast said Opportunity \"QA_OppDel_20121531b\" was deleted. (with Undo); the page returned to the Opportunities list. Evidence: 05_Execution/screenshots/TC_OPP_011_recheck.png.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_011.png"
+  },
+  {
+   "tc_id": "TC_SRCH_001",
+   "status": "Pass",
+   "actual": "Typed QA_Lead_13121120 in the global search box and pressed Enter. Results page 'QA_Lead_13121120 - Search' (Top Results) listed the lead under the 'Leads' section as link QA_Lead_13121120 (/lightning/r/00Qbm000010noO9EAI/view). Clicking it opened /lightning/r/Lead/00Qbm000010noO9EAI/view with header QA_Lead_13121120.",
+   "remarks": "Used existing Lead QA_Lead_13121120 (00Qbm000010noO9EAI) from TC_LEAD_001 (smoke run 2026-12-13) as instructed. Screenshot is of the results page.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_001.png"
+  },
+  {
+   "tc_id": "TC_SRCH_002",
+   "status": "Pass",
+   "actual": "Typed 'QA_Acc_131211' (14 chars, no Enter) in the global search box. Suggestion dropdown stayed on Home and listed 'QA_Acc_13121121B  Account' (plus scoped suggestions 'QA_Acc_13121121B accounts/contacts/opportunities', other QA accounts QA_Acc_13121152_mqu, and related Opportunity/Contact records and 'Show more results for \"QA_Acc_131211\"').",
+   "remarks": "Used existing Account QA_Acc_13121121B (001bm00003T6VlIAAV) from TC_ACC_001. Typed QA_Acc_131211 instead of QA_Acc because QA_Acc alone matches many accounts (per instruction); it is still the first 4+ characters of the name.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_002.png"
+  },
+  {
+   "tc_id": "TC_SRCH_003",
+   "status": "Pass",
+   "actual": "Searched zzqx20121529 + Enter. Search results page (title 'zzqx20121529 - Search | Salesforce', Top Results) showed: \"We searched the objects you use most and didn't find any matches for \\\"zzqx20121529\\\".\" No error shown.",
+   "remarks": "Judgement: the message wording is \"didn't find any matches for ...\", not the literal text 'No results'. Treated as the no-results message (same meaning). Console 0 errors. Every object listed 0 results. TC wording to fix: Salesforce does not use the words \"No results\" here.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_003.png"
+  },
+  {
+   "tc_id": "TC_SRCH_004",
+   "status": "Pass",
+   "actual": "Typed 'a' + Enter. Search page opened (title 'a - Search | Salesforce') with the message \"Your search term must have 2 or more characters.\" No error page or console errors.",
+   "remarks": "Matches the 'message asks for more characters' branch of the expected result.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_004.png"
+  },
+  {
+   "tc_id": "TC_SRCH_005",
+   "status": "Pass",
+   "actual": "Searched QA_Con_13121123 + Enter. Results page 'QA_Con_13121123 - Search' listed the Contact link QA_Con_13121123 (/lightning/r/003bm00002FLpYvAAL/view) in the Contacts results. Clicking it opened /lightning/r/Contact/003bm00002FLpYvAAL/view, header QA_Con_13121123.",
+   "remarks": "Used existing Contact QA_Con_13121123 (003bm00002FLpYvAAL) from TC_CON_001. Screenshot is of the results page. Section placement was confirmed by link presence in results, not by reading the screenshot for this TC.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_005.png"
+  },
+  {
+   "tc_id": "TC_SRCH_006",
+   "status": "Pass",
+   "actual": "Searched QA_Opp_13121123 + Enter. Results page showed Top Result 'QA_Opp_13121123 - Recommended Result - Opportunity' and an 'Opportunities - 1 Result' list (side count Opportunities 1). Clicking the link opened /lightning/r/Opportunity/006bm00000dFaSvAAK/view, header QA_Opp_13121123.",
+   "remarks": "Used existing Opportunity QA_Opp_13121123 (006bm00000dFaSvAAK) from TC_OPP_001.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_006.png"
+  },
+  {
+   "tc_id": "TC_SRCH_007",
+   "status": "Pass",
+   "actual": "Searched lower case 'qa_lead_13121120' + Enter. Results page listed 'Leads - 1 Result' with link QA_Lead_13121120 (/lightning/r/00Qbm000010noO9EAI/view).",
+   "remarks": "Used existing Lead QA_Lead_13121120 from TC_LEAD_001.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_007.png"
+  },
+  {
+   "tc_id": "TC_SRCH_008",
+   "status": "Pass",
+   "actual": "Typed '   QA_Lead_13121120   ' (3 spaces before and after; box value confirmed with the spaces) + Enter. Results page (title 'QA_Lead_13121120 - Search') listed 'Leads - 1 Result' with link QA_Lead_13121120 (/lightning/r/00Qbm000010noO9EAI/view). Salesforce trimmed the spaces.",
+   "remarks": "Used existing Lead QA_Lead_13121120 from TC_LEAD_001.",
+   "screenshot": "05_Execution/screenshots/TC_SRCH_008.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_OPP_011",
+   "object": "Opportunity",
+   "name": "QA_OppDel_20121527",
+   "id_or_url": "006bm00000dYQJNAA4",
+   "deleted": true
+  },
+  {
+   "tc_id": "TC_OPP_011",
+   "object": "Opportunity",
+   "name": "QA_OppDel_20121531b",
+   "id_or_url": "006bm00000dYQrFAAW",
+   "deleted": true
+  }
+ ]
+}

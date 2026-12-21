@@ -1,0 +1,81 @@
+{
+  "TC_ACC_002": {
+    "object": "AccFull",
+    "text": {
+      "Phone": "5559876543",
+      "Fax": "5551112222",
+      "Account Number": "QA-ACC-0001",
+      "Website": "http://www.example.com",
+      "Account Site": "Main Campus",
+      "Ticker Symbol": "QAFULL",
+      "Employees": "200",
+      "Annual Revenue": "1000000",
+      "SIC Code": "1234",
+      "Billing Street": "1 Test St",
+      "Billing City": "Testville",
+      "Billing Zip/Postal Code": "90001",
+      "Shipping Street": "2 Ship Rd",
+      "Shipping City": "Shipton",
+      "Shipping Zip/Postal Code": "90002",
+      "SLA Expiration Date": "12/31/2027",
+      "SLA Serial Number": "SN-12345",
+      "Number of Locations": "3",
+      "Description": "QA full account description"
+    },
+    "picklists": {
+      "Rating": "Warm",
+      "Type": "Prospect",
+      "Ownership": "Public",
+      "Industry": "Banking",
+      "Customer Priority": "High",
+      "SLA": "Gold",
+      "Upsell Opportunity": "Maybe",
+      "Active": "Yes"
+    },
+    "country": "United States",
+    "state": "California",
+    "shown": {
+      "Phone": "(555) 987-6543",
+      "Fax": "(555) 111-2222",
+      "Account Number": "QA-ACC-0001",
+      "Website": "http://www.example.com",
+      "Account Site": "Main Campus",
+      "Ticker Symbol": "QAFULL",
+      "Employees": "200",
+      "Annual Revenue": "$1,000,000",
+      "SIC Code": "1234",
+      "Billing Address": "1 Test St Testville, California 90001 United States",
+      "Shipping Address": "2 Ship Rd Shipton, California 90002 United States",
+      "SLA Expiration Date": "12/31/2027",
+      "SLA Serial Number": "SN-12345",
+      "Number of Locations": "3",
+      "Description": "QA full account description",
+      "Parent Account": ""
+    }
+  },
+  "TC_ACC_003": {
+    "phone": "5551234567",
+    "fieldErrorLabel": "Account Name",
+    "fieldError": "Complete this field."
+  },
+  "TC_ACC_005": {
+    "object": "AccDel",
+    "rating": "Hot",
+    "confirmation": "Are you sure you want to delete this account?",
+    "toastTemplate": "Account \"{name}\" was deleted."
+  },
+  "TC_ACC_006": {
+    "parentObject": "AccParent",
+    "childObject": "AccChild"
+  },
+  "TC_ACC_007": {
+    "object": "AccSelf",
+    "fieldError": "A parent account can't be the child of an account it's already a parent of."
+  },
+  "TC_ACC_008": {
+    "accountObject": "AccRel",
+    "contactObject": "ConRel",
+    "opportunityObject": "OppRel",
+    "stage": "Prospecting"
+  }
+}

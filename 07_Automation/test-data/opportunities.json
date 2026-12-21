@@ -1,0 +1,57 @@
+{
+  "initialStage": "Prospecting",
+  "stageChangedToast": "Stage changed successfully.",
+  "TC_OPP_002": {
+    "fieldErrors": {
+      "Opportunity Name": "Complete this field.",
+      "Close Date": "Complete this field",
+      "Stage": "Complete this field."
+    }
+  },
+  "TC_OPP_003": {
+    "stages": [
+      "Prospecting",
+      "Qualification",
+      "Needs Analysis",
+      "Value Proposition",
+      "Id. Decision Makers",
+      "Perception Analysis",
+      "Proposal/Price Quote",
+      "Negotiation/Review",
+      "Closed Won",
+      "Closed Lost"
+    ]
+  },
+  "TC_OPP_004": {
+    "object": "OppProb",
+    "steps": [
+      { "stage": "Qualification", "probability": "10%" },
+      { "stage": "Negotiation/Review", "probability": "90%" }
+    ]
+  },
+  "TC_OPP_005": {
+    "object": "OppPath",
+    "stage": "Qualification"
+  },
+  "TC_OPP_006": {
+    "object": "OppWon",
+    "amount": "25000",
+    "amountShown": "$25,000.00",
+    "closedStage": "Closed Won",
+    "probability": "100%"
+  },
+  "TC_OPP_007": {
+    "object": "OppLost",
+    "closedStage": "Closed Lost",
+    "probability": "0%"
+  },
+  "TC_OPP_009": {
+    "object": "OppPast",
+    "closeDateDaysFromToday": -1
+  },
+  "TC_OPP_010": {
+    "object": "OppWon",
+    "amount": 25000,
+    "closedStage": "Closed Won"
+  }
+}

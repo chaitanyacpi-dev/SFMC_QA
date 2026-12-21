@@ -1,0 +1,114 @@
+{
+ "run": {
+  "id": "run_opp_camp_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - TC_CAMP_002, TC_OPP_002-007, 009-011"
+ },
+ "results": [
+  {
+   "tc_id": "TC_CAMP_002",
+   "status": "Pass",
+   "actual": "Opened /lightning/o/Campaign/new (URL became ...?count=1). Page showed under 'Cancel and close': \"Looks like there's a problem. Oops...you don't have the necessary privileges to create this record. See your administrator for help.\" Zero visible input/textarea fields; only the legend '* = Required Information' text is present.",
+   "remarks": "Marketing User not enabled (not touched). Console: 0 errors, 3 warnings.",
+   "screenshot": "05_Execution/screenshots/TC_CAMP_002.png"
+  },
+  {
+   "tc_id": "TC_OPP_002",
+   "status": "Pass",
+   "actual": "New Opportunity form opened from Opportunities list > New with Name blank, Close Date blank, Stage '--None--' (no defaults to clear). Save did not close the form (URL unchanged, no record created). Field errors: Opportunity Name 'Complete this field.'; Close Date 'Complete this field with format 12/31/2024.'; Stage 'Complete this field.' Popover 'We hit a snag. Review the following fields' listing Close Date, Opportunity Name, Stage.",
+   "remarks": "Page DOM text also contained a 'Sorry to interrupt / CSS Error / Refresh' dialog fragment at the time of save (not visible in the screenshot; likely the known sales_slds_base_component.css noise) - not investigated. Opportunity list was 'Recently Viewed' (21 items).",
+   "screenshot": "05_Execution/screenshots/TC_OPP_002.png"
+  },
+  {
+   "tc_id": "TC_OPP_003",
+   "status": "Pass",
+   "actual": "Stage picklist options in order: --None--, Prospecting, Qualification, Needs Analysis, Value Proposition, Id. Decision Makers, Perception Analysis, Proposal/Price Quote, Negotiation/Review, Closed Won, Closed Lost (10 stage values after --None--, matching expected order).",
+   "remarks": "First picklist click opened the list (no retry needed beyond the loop). Form cancelled without saving.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_003.png"
+  },
+  {
+   "tc_id": "TC_OPP_004",
+   "status": "Pass",
+   "actual": "Created QA_OppProb_15122029 (Close Date 12/15/2026, Stage Prospecting; Probability on create 10% per edit form). Edit form Probability before change: 10% (Prospecting). After Stage = Qualification: 10%. After Stage = Negotiation/Review: 90%. Saved; Details show Stage Negotiation/Review, Probability 90%.",
+   "remarks": "Probability field is auto-set by Stage in the edit form (no manual override attempted). Qualification and Prospecting both default to 10%, so the Qualification change did not visibly move the value. Probability on create step was not read (field read-only in create form; only the edit form value was recorded).",
+   "screenshot": "05_Execution/screenshots/TC_OPP_004.png"
+  },
+  {
+   "tc_id": "TC_OPP_005",
+   "status": "Pass",
+   "actual": "Created QA_OppPath_15122032 (Prospecting; it opened on its record page after Save). Clicked 'Qualification' on the Path, then 'Mark as Current Stage'. Toast: 'Success notification. Stage changed successfully.' Path then: Prospecting = complete (slds-is-complete, 'Stage complete'), Qualification = current/active, remaining steps incomplete. Details: Stage = Qualification.",
+   "remarks": "Step 2 'Open record' was satisfied by Save landing on the record page. Console: only the known toast 'label' error.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_005.png"
+  },
+  {
+   "tc_id": "TC_OPP_006",
+   "status": "Pass",
+   "actual": "Step 1: Home > Refresh Chart on Quarterly Performance ('As of Today 6:31 PM'): CLOSED $0, OPEN (>70%) $0, GOAL --. Baseline 'Closed' = $0. Created QA_OppWon_15122034 (Amount 25000, Close Date 12/15/2026, Stage Prospecting). Path 'Closed' > 'Select Closed Stage' opened dialog 'Close This Opportunity' with a Stage select (Select a closed stage..., Closed Won, Closed Lost); chose Closed Won, Save. Details: Stage Closed Won; Probability 100%; Amount $25,000.00; Close Date 12/15/2026 (unchanged from entered date). Path: all earlier steps complete, last step 'Closed Won' current/won; header shows Close Date 12/15/2026, Amount $25,000.00.",
+   "remarks": "Tool mistakes: first run attempt failed on the Amount locator before Save (no record created); whole TC create-and-close part repeated cleanly (baseline from step 1 reused, nothing changed in between). The closed-stage dialog uses a native select, so the first option click timed out and I used selectOption (dialog stayed open, no data impact). Save toast after Closed Won was not captured by my selector (not part of the expected result). Whether the record 'shows closed' was judged from the Path (Closed Won, won style) and Stage/Probability fields.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_006.png"
+  },
+  {
+   "tc_id": "TC_OPP_010",
+   "status": "Pass",
+   "actual": "Home > Refresh Chart (as of 6:45 PM) only, no reload: Quarterly Performance CLOSED $25,000 (baseline from TC_OPP_006 was $0, so +$25,000); OPEN (>70%) $0; GOAL --. QA_OppWon_15122034 is listed in Key Deals - Recent Opportunities with 12/15/2026 and $25,000.00.",
+   "remarks": "Used the page after a fresh navigation to Home, then Refresh Chart (the TC step 1 is 'Go to Home'). Screenshot is a full-page capture and is visually stitched (sticky header drawn mid-image) but shows CLOSED $25,000 and the Key Deals entry. Home goal untouched.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_010.png"
+  },
+  {
+   "tc_id": "TC_OPP_007",
+   "status": "Pass",
+   "actual": "Created QA_OppLost_15122049 (Close Date 12/15/2026, Prospecting). Path 'Closed' > Select Closed Stage > Closed Lost > Save. Details: Stage = Closed Lost; Probability = 0%. Path current step: 'Closed Lost'.",
+   "remarks": "Closed-stage dialog uses a native select (selectOption used). Save toast not captured/not required.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_007.png"
+  },
+  {
+   "tc_id": "TC_OPP_009",
+   "status": "Pass",
+   "actual": "Created QA_OppPast_15122051 with Close Date 12/14/2026 (yesterday), Stage Prospecting; it saved with no error and opened its record page. Header and Details show Close Date 12/14/2026 as a plain date: no overdue icon, colour, badge or text on the Close Date (the only 'overdue' text in the DOM is the hidden 'Upcoming & Overdue' Activity button).",
+   "remarks": "DOUBTFUL: Expected text says 'record shows overdue Close Date'. Judged Pass because the record saved and shows the past date; Salesforce adds no overdue marking to the Close Date. If 'overdue' is meant as a visible marking, this would be Fail. Flag for business confirmation as the TC itself says.",
+   "screenshot": "05_Execution/screenshots/TC_OPP_009.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_OPP_004",
+   "object": "Opportunity",
+   "name": "QA_OppProb_15122029",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Opportunity/006bm00000dNYwzAAG/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_005",
+   "object": "Opportunity",
+   "name": "QA_OppPath_15122032",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Opportunity/006bm00000dNZ6fAAG/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_006",
+   "object": "Opportunity",
+   "name": "QA_OppWon_15122034",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Opportunity/006bm00000dNYliAAG/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_007",
+   "object": "Opportunity",
+   "name": "QA_OppLost_15122049",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Opportunity/006bm00000dNaabAAC/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_009",
+   "object": "Opportunity",
+   "name": "QA_OppPast_15122051",
+   "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/r/Opportunity/006bm00000dNakHAAS/view",
+   "deleted": false
+  }
+ ]
+}

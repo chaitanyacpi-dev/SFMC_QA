@@ -1,0 +1,22 @@
+.env
+# Saved login sessions (storageState)
+.auth/
+node_modules/
+test-results/
+# Playwright MCP temporary snapshots/logs
+05_Execution/mcp_tmp/
+# Workbook backups
+**/backups/
+# Excel lock files (created while a workbook is open)
+~$*
+# Python cache
+__pycache__/
+*.pyc
+# Logs and generated Playwright HTML reports
+*.log
+playwright-report/
+# Screenshots (org data, large; kept locally)
+05_Execution/screenshots/
+# Generated execution reports and history (rebuilt by publish_run_report.py)
+06_Reports/history/
+06_Reports/Test_Execution_Report.*

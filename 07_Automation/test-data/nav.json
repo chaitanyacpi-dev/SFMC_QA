@@ -1,0 +1,21 @@
+{
+  "appName": "Marketing CRM Classic",
+  "navTabs": ["Home", "Chatter", "Campaigns", "Leads", "Contacts", "Opportunities", "Reports", "Dashboards"],
+  "navExtra": "Help",
+  "TC_NAV_002": {
+    "Home": "/lightning/page/home",
+    "Chatter": "/lightning/page/chatter",
+    "Campaigns": "/lightning/o/Campaign/",
+    "Leads": "/lightning/o/Lead/",
+    "Contacts": "/lightning/o/Contact/",
+    "Opportunities": "/lightning/o/Opportunity/",
+    "Reports": "/lightning/o/Report/home",
+    "Dashboards": "/lightning/o/Dashboard/home"
+  },
+  "TC_NAV_003": { "search": "Accounts", "url": "/lightning/o/Account/list" },
+  "TC_NAV_004": { "searchTemplate": "zzqx{ts}", "message": "No results" },
+  "TC_NAV_005": {
+    "performanceCaptions": ["Closed", "Open (>70%)", "Goal"],
+    "cards": ["Quarterly Performance", "Today's Events", "Today's Tasks", "Recent Records", "Key Deals - Recent Opportunities", "Assistant"]
+  }
+}

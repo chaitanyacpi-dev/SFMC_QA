@@ -1,0 +1,10 @@
+{
+  "TC_RPT_001": {
+    "reportType": "Leads",
+    "leadsToCreate": 2,
+    "leadObject": "RptLead",
+    "companyTemplate": "QA_Co_{ts}",
+    "columns": ["Lead Status", "Lead Source"],
+    "minRecords": 2
+  }
+}

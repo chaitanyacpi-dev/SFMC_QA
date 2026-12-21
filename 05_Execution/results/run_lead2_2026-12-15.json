@@ -1,0 +1,163 @@
+{
+ "run": {
+  "id": "run_lead2_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - Leads batch 2 (TC_LEAD_013-019, 022-025)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_LEAD_013",
+   "status": "Pass",
+   "actual": "On QA_Lead_13121120 Details tab, Edit Title pencil, entered 'QA Analyst', Save. Title showed 'QA Analyst' with no full edit form opened; still 'QA Analyst' after a page reload.",
+   "remarks": "Title was empty before. Lead QA_Lead_13121120 now has Title QA Analyst (changed). Save toast not captured. Known console toast 'label' error.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_013.png"
+  },
+  {
+   "tc_id": "TC_LEAD_014",
+   "status": "Pass",
+   "actual": "Edit form opened via Show more actions > Edit (URL .../edit). Company changed to 'Changed Co', Cancel clicked: dialog closed, back on record view, Company still 'QA Co 13121120'.",
+   "remarks": "Edit is under Show more actions.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_014.png"
+  },
+  {
+   "tc_id": "TC_LEAD_015",
+   "status": "Pass",
+   "actual": "Created QA_LeadDel_15121515 (/lightning/r/00Qbm0000114ooLEAQ/view), Show more actions > Delete > Delete. Toast: 'Lead \"QA_LeadDel_15121515\" was deleted. Undo'. Returned to Leads list view (URL /lightning/o/Lead/pipelineInspection?filterName=00Bbm00001LLaLdEAL, 'Lead Intelligence View'). Global search for QA_LeadDel_15121515: all objects 0 results.",
+   "remarks": "Recycle Bin not checked. Screenshot is the toast after delete (search result not screenshotted). Toast text includes the lead name, TC expects 'Lead was deleted' (treated as matching).",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_015.png"
+  },
+  {
+   "tc_id": "TC_LEAD_016",
+   "status": "Pass",
+   "actual": "Leads list view selector offered: Recently Viewed (Pinned list), All Open Leads, My Unread Leads, Recently Viewed Leads, Today's Leads, View - Custom 1, View - Custom 2. All Open Leads: '44 items'; My Unread Leads: '0 items' (empty list); Recently Viewed Leads: '44 items'. Each loaded with an item count header.",
+   "remarks": "Selector has no entry named exactly 'Recently Viewed'; I used 'Recently Viewed Leads' (a pinned 'Recently Viewed' also exists, not opened). Row contents were not compared to filter criteria beyond the counts.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_016.png"
+  },
+  {
+   "tc_id": "TC_LEAD_017",
+   "status": "Pass",
+   "actual": "All Open Leads, 'Search this list...' = QA_Lead_13121120: '1 item', one row QA_Lead_13121120 / QA Co 13121120 / Working - Contacted.",
+   "remarks": "Searched the exact full name.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_017.png"
+  },
+  {
+   "tc_id": "TC_LEAD_018",
+   "status": "Pass",
+   "actual": "Created QA_LeadMass1_15121520 and QA_LeadMass2_15121520 (Company QA_Co_15121520). In All Open Leads, search 'QA_LeadMass' listed exactly these two; selected both (2 checked), Change Status dialog '2 leads selected', chose Working - Contacted, Save. Both rows show 'Working - Contacted'.",
+   "remarks": "'No other lead is changed' was not verified beyond selecting only the two leads.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_018.png"
+  },
+  {
+   "tc_id": "TC_LEAD_019",
+   "status": "Pass",
+   "actual": "With no rows selected, Change Status clicked: error toast 'Select at least one record and try again.' No dialog opened.",
+   "remarks": "Nothing changed (nothing selected).",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_019.png"
+  },
+  {
+   "tc_id": "TC_LEAD_022",
+   "status": "Pass",
+   "actual": "Lead QA_LeadConv2_15121530 (Company QA_ConvCo2_15121530) converted with 'Don't create an opportunity upon conversion' ticked (Create New Opportunity radio greyed). Result screen: ACCOUNT QA_ConvCo2_15121530, CONTACT QA_LeadConv2_15121530, no Opportunity section.",
+   "remarks": "First attempt with lead QA_LeadConv2_15121525 (Company QA_ConvCo2_15121525): my checkbox click did not register (tool error, not an app defect) so that lead converted WITH an Opportunity QA_ConvCo2_15121525-. Retried with a new lead 15121530, using a coordinate click. Account/Contact/Opp from the first attempt remain.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_022.png"
+  },
+  {
+   "tc_id": "TC_LEAD_023",
+   "status": "Pass",
+   "actual": "Created Account QA_AccConv_15121535 and Lead QA_LeadConv3_15121535 (Company QA_AccConv_15121535). Convert > Choose Existing Account > selected QA_AccConv_15121535. Result: ACCOUNT QA_AccConv_15121535, CONTACT QA_LeadConv3_15121535 with Account Name QA_AccConv_15121535. All Accounts search 'QA_AccConv_15121535' returned 1 row.",
+   "remarks": "An Opportunity QA_AccConv_15121535- was also created (default; TC says nothing about it).",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_023.png"
+  },
+  {
+   "tc_id": "TC_LEAD_024",
+   "status": "Fail",
+   "actual": "Step 1: opening /lightning/r/00Qbm000010np5hEAA/view redirected to the Contact record /lightning/r/Contact/003bm00002FLpx7AAD/view (title 'QA_LeadConv_13121124 | Contact'). That page shows links to Account QA_Co_13121124 and Opportunity QA_Co_13121124- but it is a Contact page and it HAS an Edit action (Show more actions: Clone, Edit, Delete, Change Owner, Check for New Data). No converted-lead page was shown. Step 2: All Open Leads search QA_LeadConv_13121124 returned 0 items (as expected).",
+   "remarks": "Step 2 passed; step 1 differs. TC wording looks wrong for Lightning: a converted lead URL redirects to the converted Contact, so the 'no Edit action' check applies to a Contact page. The lead-record page itself was not viewed.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_024.png"
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "status": "Fail",
+   "actual": "Created QA_LeadDup_15121540 (/lightning/r/00Qbm0000114pXVEAY/view). Second New Lead with same Last Name, Company, Email, first Save: form stayed open with an error popover (Close error dialog) and 'Similar Records Exist - This record looks like an existing record. Make sure to check any potential duplicate records before saving.' plus 'View Duplicates'. After closing the popover and clicking Save again, the duplicate saved (/lightning/r/00Qbm0000114pdxEAA/view).",
+   "remarks": "Behaviour matches (alert shown, View Duplicates present, save allowed on re-save) but the alert wording differs from the TC ('It looks like you're creating a duplicate'), so marked Fail strictly; likely TC wording to update. Expected result assumed (Q-05). Two QA_LeadDup_15121540 leads now exist. View Duplicates link not opened.",
+   "screenshot": "05_Execution/screenshots/TC_LEAD_025.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_LEAD_013",
+   "object": "Lead",
+   "name": "QA_Lead_13121120 (Title set to QA Analyst)",
+   "id_or_url": "/lightning/r/Lead/00Qbm000010noO9EAI/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_015",
+   "object": "Lead",
+   "name": "QA_LeadDel_15121515",
+   "id_or_url": "/lightning/r/00Qbm0000114ooLEAQ/view",
+   "deleted": true
+  },
+  {
+   "tc_id": "TC_LEAD_018",
+   "object": "Lead",
+   "name": "QA_LeadMass1_15121520",
+   "id_or_url": "/lightning/r/00Qbm0000114p2rEAA/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_018",
+   "object": "Lead",
+   "name": "QA_LeadMass2_15121520",
+   "id_or_url": "/lightning/r/00Qbm0000114mZeEAI/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_022",
+   "object": "Lead (converted; Account QA_ConvCo2_15121525, Contact, Opportunity QA_ConvCo2_15121525- created)",
+   "name": "QA_LeadConv2_15121525",
+   "id_or_url": "/lightning/r/00Qbm0000114lbyEAA/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_022",
+   "object": "Lead (converted; Account QA_ConvCo2_15121530 and Contact created, no Opportunity)",
+   "name": "QA_LeadConv2_15121530",
+   "id_or_url": "/lightning/r/00Qbm0000114pKbEAI/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_023",
+   "object": "Account",
+   "name": "QA_AccConv_15121535",
+   "id_or_url": "/lightning/r/001bm00003TwX7pAAF/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_023",
+   "object": "Lead (converted; Contact and Opportunity QA_AccConv_15121535- created)",
+   "name": "QA_LeadConv3_15121535",
+   "id_or_url": "/lightning/r/00Qbm0000114pPREAY/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "object": "Lead",
+   "name": "QA_LeadDup_15121540 (first)",
+   "id_or_url": "/lightning/r/00Qbm0000114pXVEAY/view",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_025",
+   "object": "Lead",
+   "name": "QA_LeadDup_15121540 (duplicate)",
+   "id_or_url": "/lightning/r/00Qbm0000114pdxEAA/view",
+   "deleted": false
+  }
+ ]
+}

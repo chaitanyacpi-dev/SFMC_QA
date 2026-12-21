@@ -1,0 +1,26 @@
+[
+  {
+    "tc_id": "TC_LEAD_024",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "REQ-012 (no SRS): 'converted lead is no longer editable/listed as open'. No way to edit the converted Lead was found in Lightning: its /view URLs (with and without 'Lead') redirect to the converted Contact, and its /edit URL opens the Edit form of the Contact (003bm00002FLpx7AAD), not the Lead. A second converted Lead (00Qbm0000114lbyEAA) behaved the same. All Open Leads search returned 0 items. The TC expects a converted-lead page that Lightning does not show; the Edit action the executor saw belongs to the Contact. Not tested: API, Salesforce Classic, other profiles or permissions. Nothing was saved; the Contact's Last Modified is still 12/13/2026 9:24 AM.",
+    "tc_correction": {
+      "Test Steps": "1. Open the recorded URL of QA_LeadConv_<ts> directly (/lightning/r/Lead/<LeadId>/view).\n2. Open /lightning/r/Lead/<LeadId>/edit. Check which object the form belongs to, then Cancel without saving.\n3. Leads > All Open Leads; Search this list: QA_LeadConv_<ts>.",
+      "Expected Result": "Step 1: the browser is redirected to the converted Contact (URL contains /lightning/r/Contact/), which links to the converted Account and Opportunity; no Lead page is shown. Step 2: no Lead edit form opens; the form is the Contact's (field 'Contact Owner', URL contains /lightning/r/Contact/). Step 3: the lead is not listed in All Open Leads."
+    },
+    "po_query": null
+  },
+  {
+    "tc_id": "TC_LEAD_025",
+    "classification": "Test-case error",
+    "defect_id": null,
+    "severity": null,
+    "reason": "Reproduced. The alert, the View Duplicates link and the allowed save all match the TC; only the quoted text differs, and that text was an assumption (Q-05). REQ-007 does not mention duplicates. The alert appears when focus leaves the Email field, before Save, and a matching Email alone triggers it. If Save is clicked straight from the Email field, that first click only shows the alert and the form stays open (the executor's case); once the alert is showing, one click on Save creates the Lead, without closing the alert. View Duplicates opens a list of the matching Leads with 'Open This Lead'.",
+    "tc_correction": {
+      "Test Steps": "1. Setup: Leads > New: Last Name QA_LeadDup_<ts>, Company QA_DupCo_<ts>, Email qa.leaddup.<ts>@example.com; Save.\n2. Leads > New with the same Last Name, Company and Email; press Tab to leave the Email field.\n3. Click View Duplicates in the alert, then close the View Duplicates window.\n4. Click Save.",
+      "Expected Result": "Step 2: a 'Similar Records Exist' alert is shown with the text 'This record looks like an existing record. Make sure to check any potential duplicate records before saving.' and a View Duplicates link. Step 3: the View Duplicates window lists the Lead from step 1. Step 4: the duplicate Lead is saved (alert only, no block; confirm Q-05)."
+    },
+    "po_query": "Addition to Q-05: when a new Lead matches an existing Lead (for example the same Email), should the app only warn and allow the save, as it does now, or block it? No requirement covers duplicates; please confirm so one can be added."
+  }
+]

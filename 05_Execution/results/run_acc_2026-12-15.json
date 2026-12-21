@@ -1,0 +1,152 @@
+{
+ "run": {
+  "id": "run_acc_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - Accounts (TC_ACC_002, 003, 004, 005, 006, 007, 008, 009, 011)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_ACC_002",
+   "status": "Pass",
+   "actual": "Account QA_AccFull_15122004 saved and opened at /lightning/r/Account/001bm00003Ty41hAAB/view. Details tab shows, matching entered values: Type Prospect, Industry Banking, Rating Warm, Phone (555) 987-6543 (entered 5559876543, auto-formatted), Fax (555) 111-2222, Website http://www.example.com, Employees 200, Annual Revenue $1,000,000, Billing Address '1 Test St / Testville, California 90001 / United States', Shipping Address '2 Ship Rd / Shipton, California 90002 / United States', SLA Gold, SLA Expiration Date 12/31/2027, SLA Serial Number SN-12345, Customer Priority High, Upsell Opportunity Maybe, Active Yes, Number of Locations 3, Description 'QA full account description', Account Number QA-ACC-0001, Account Site Main Campus, Ticker Symbol QAFULL, Ownership Public, SIC Code 1234. Parent Account empty on the record.",
+   "remarks": "Parent Account intentionally left empty (as instructed). Every other editable field on the form was filled and compared; only Account Owner (default) not changed. Fields filled beyond the TC data: Fax, Account Number, Account Site, Ticker Symbol, Ownership, SIC Code, Customer Priority, Upsell Opportunity, SLA Expiration Date, SLA Serial Number, Number of Locations, Description (simple fictitious values). Address Country and State chosen from the picklists (United States / California). While filling, a 'Similar Records Exist - This record looks like an existing record... View Duplicates' popover appeared in the form (matches earlier QA_AccFull records, same phone/website) and covered fields until closed with X; save was still allowed. The save success toast was not captured (read about 2.5 s after the redirect; none visible). Console: 1 error after save (known toast 'label' error). Earlier first attempt (QA_AccFull_15121948) and stopped attempt records not used as evidence.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_002.png"
+  },
+  {
+   "tc_id": "TC_ACC_003",
+   "status": "Pass",
+   "actual": "With only Phone 5551234567 entered, Save was blocked. Account Name field turned red with inline text 'Complete this field.' and a 'We hit a snag.' popover 'Review the following fields - Account Name' appeared. Form stayed open at /lightning/o/Account/new?..., no success toast. After Cancel the Recently Viewed Accounts list still shows 46 items (same count as seen with the form open), so no record was saved.",
+   "remarks": "No-record check was done via the list item count (46 before and after), not by searching for a record. Cancel needed a page-level locator because the error popover hid the form from the modal locator; no impact on result.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_003.png"
+  },
+  {
+   "tc_id": "TC_ACC_004",
+   "status": "Fail",
+   "actual": "Type picklist options in order: --None--, Prospect, Customer - Direct, Customer - Channel, Channel Partner / Reseller, Installation Partner, Technology Partner, Other. Expected lists 'Channel Partner' and 'Reseller' as two separate values; the org has a single value 'Channel Partner / Reseller' (7 values plus --None--, expected 8 values). All other values match.",
+   "remarks": "Form was cancelled without saving; no record created. Options read from the open dropdown list.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_004.png"
+  },
+  {
+   "tc_id": "TC_ACC_005",
+   "status": "Pass",
+   "actual": "Created QA_AccDel_15122009 (001bm00003Ty4ZZAAZ). Edit via actions menu > Edit, Rating set to Hot, Save: Details tab shows 'Rating Hot'. Delete via actions menu > Delete: confirmation dialog 'Delete Account - Are you sure you want to delete this account?' with Cancel and Delete buttons. After Delete the toast read: 'Success notification. Account \"QA_AccDel_15122009\" was deleted. Undo' and the page went to /lightning/o/Account/list. Search of the All Accounts list for QA_AccDel_15122009 gave '0 items' (empty list); the same search box found QA_AccFull_15122004 as '1 item' as a control.",
+   "remarks": "The edit-save toast was not captured (none read); the saved value was confirmed on the Details tab. The screenshot shows the delete toast; the empty All Accounts search is described here only. Console showed 2 errors after edit/delete (not inspected; probably the known toast 'label' error).",
+   "screenshot": "05_Execution/screenshots/TC_ACC_005.png"
+  },
+  {
+   "tc_id": "TC_ACC_006",
+   "status": "Pass",
+   "actual": "Created QA_AccParent_15122012 and QA_AccChild_15122012. Edited the child, Parent Account set to QA_AccParent_15122012 (picked from the lookup list), Save: Details tab shows 'Parent Account QA_AccParent_15122012'. Actions menu > View Account Hierarchy opened the 'Account Hierarchy' page (title 'Account Hierarchy | Salesforce'), showing QA_AccParent_15122012 as the top row with an expand/collapse arrow and QA_AccChild_15122012 indented one level below it, tagged 'current'.",
+   "remarks": "First lookup attempt clicked 'Show more results' by mistake (selector error) and opened Advanced Search; it was cancelled without selecting, and the lookup was redone cleanly before saving. The save toast was not captured.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_006.png"
+  },
+  {
+   "tc_id": "TC_ACC_007",
+   "status": "Pass",
+   "actual": "The Parent Account lookup offered QA_AccSelf_15122014 (the account itself) and it could be selected. On Save the save was blocked: field error under Parent Account \"A parent account can't be the child of an account it's already a parent of.\" plus a 'We hit a snag. Review the following fields: Parent Account ID' popover. The edit form stayed open (URL .../001bm00003TxvPqAAJ/edit). After Cancel, the record's Details tab shows Parent Account empty.",
+   "remarks": "The error text does not literally say 'its own parent'; it is the platform's hierarchy-loop message ('can't be the child of an account it's already a parent of'). Judged as meeting 'save blocked with a hierarchy-loop error'; wording difference reported for the triager. The lookup does not exclude the account itself.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_007.png"
+  },
+  {
+   "tc_id": "TC_ACC_008",
+   "status": "Pass",
+   "actual": "Account QA_Co_13121124 (/lightning/r/Account/001bm00003T6lRrAAJ/view), Related tab. Related lists seen: Contacts (1) showing QA_LeadConv_13121124; Opportunities (1) showing QA_Co_13121124- (Stage Prospecting, Amount empty, Close Date 12/31/2026); also Cases (0), Notes & Attachments, Partners. Each list has a View All link.",
+   "remarks": "Read-only; nothing changed. The Opportunities heading briefly showed without a count right after the tab opened and showed '(1)' after the list finished loading (about 2 s). The Contacts '(1)' count was read from the page text, but in the screenshot the Contacts heading is scrolled out of view (only the contact row and View All show); the Opportunities (1) heading is visible. Existing account from the smoke run was used as the TC allows.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_008.png"
+  },
+  {
+   "tc_id": "TC_ACC_009",
+   "status": "Fail",
+   "actual": "Account QA_AccAddr_15122015 (/lightning/r/001bm00003Ty6zZAAR/view) saved. Details tab, Billing Address displayed as three lines: '1 Test St' / 'Testville, California 90001' / 'United States'. Shipping Address displayed as: '2 Ship Rd' / 'Shipton, California 90002' / 'United States'. Expected '1 Test St, Testville, CA 90001, USA' and '2 Ship Rd, Shipton, CA 90002, USA': the displayed text uses the full state name 'California' (not 'CA'), the full country name 'United States' (not 'USA'), and is shown on separate lines rather than one comma-separated line. Street, city and zip values match.",
+   "remarks": "State/Country are picklists in this org, so I picked California / United States as the TC data allows (typed 'CA'/'USA' cannot be entered). The mismatch is against the literal Expected Result text; I did not judge whether the Expected text is wrong. While filling, the 'Similar Records Exist - View Duplicates' popover appeared in the form and was closed with X; the save was allowed. One earlier tool timeout while picking the State was retried within the same form (same record, no extra record). Console: 1 error after save (known toast 'label' error).",
+   "screenshot": "05_Execution/screenshots/TC_ACC_009.png"
+  },
+  {
+   "tc_id": "TC_ACC_011",
+   "status": "Fail",
+   "actual": "Created QA_AccDup_15122017 (001bm00003Ty79FAAR; no alert, saved normally). Opened Accounts > New again, typed the same name QA_AccDup_15122017 (no 'Similar Records' / duplicate popover appeared while typing, 2.5 s wait), clicked Save: the save was allowed straight away and a second account was created (001bm00003TxutaAAB, URL /lightning/r/001bm00003TxutaAAB/view) with the toast 'Success notification. Account \"QA_AccDup_15122017\" was created.' No alert text 'It looks like you're creating a duplicate' and no 'View Duplicates' link was shown at any point (before or after Save). The new record page shows the text 'We found no potential duplicates of this Account.' Save allowed: yes.",
+   "remarks": "The expected duplicate alert was never displayed; only the 'save allowed' half of the Expected Result was met. Observation: in other TCs of this run (TC_ACC_002, TC_ACC_009) a 'Similar Records Exist - This record looks like an existing record. Make sure to check any potential duplicate records before saving. View Duplicates' popover did appear in the New Account form once other fields (phone, website, address) were filled; it did not appear for a name-only match here. Two accounts named QA_AccDup_15122017 now exist; both kept. A scratch screenshot was deleted.",
+   "screenshot": "05_Execution/screenshots/TC_ACC_011.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_ACC_002",
+   "object": "Account",
+   "name": "QA_AccFull_15121948",
+   "id_or_url": "001bm00003Ty0NtAAJ (/lightning/r/Account/001bm00003Ty0NtAAJ/view)",
+   "deleted": false,
+   "note": "First attempt of TC_ACC_002. Billing/Shipping Country and State were typed, not picked from the picklists, so they were not stored. Record kept (QA_ record of this run); TC repeated with a new record."
+  },
+  {
+   "tc_id": "TC_ACC_002",
+   "object": "Account",
+   "name": "QA_AccFull_15122000",
+   "id_or_url": "001bm00003Txun8AAB",
+   "deleted": false,
+   "note": "Created by a stopped attempt (Haiku) before it recorded a result; not evidence for the TC."
+  },
+  {
+   "tc_id": "TC_ACC_002",
+   "object": "Account",
+   "name": "QA_AccFull_15122004",
+   "id_or_url": "001bm00003Ty41hAAB (/lightning/r/Account/001bm00003Ty41hAAB/view)",
+   "deleted": false,
+   "note": "Evidence record for TC_ACC_002"
+  },
+  {
+   "tc_id": "TC_ACC_005",
+   "object": "Account",
+   "name": "QA_AccDel_15122009",
+   "id_or_url": "001bm00003Ty4ZZAAZ (/lightning/r/Account/001bm00003Ty4ZZAAZ/view)",
+   "deleted": true
+  },
+  {
+   "tc_id": "TC_ACC_006",
+   "object": "Account",
+   "name": "QA_AccParent_15122012",
+   "id_or_url": "001bm00003Ty5KLAAZ (/lightning/r/Account/001bm00003Ty5KLAAZ/view)",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_006",
+   "object": "Account",
+   "name": "QA_AccChild_15122012",
+   "id_or_url": "001bm00003Ty5LxAAJ (/lightning/r/Account/001bm00003Ty5LxAAJ/view)",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_007",
+   "object": "Account",
+   "name": "QA_AccSelf_15122014",
+   "id_or_url": "001bm00003TxvPqAAJ (/lightning/r/Account/001bm00003TxvPqAAJ/view)",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_009",
+   "object": "Account",
+   "name": "QA_AccAddr_15122015",
+   "id_or_url": "001bm00003Ty6zZAAR (/lightning/r/001bm00003Ty6zZAAR/view)",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_011",
+   "object": "Account",
+   "name": "QA_AccDup_15122017",
+   "id_or_url": "001bm00003Ty79FAAR (/lightning/r/001bm00003Ty79FAAR/view) - first of two with this name",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_011",
+   "object": "Account",
+   "name": "QA_AccDup_15122017",
+   "id_or_url": "001bm00003TxutaAAB (/lightning/r/001bm00003TxutaAAB/view) - second record with the same name",
+   "deleted": false
+  }
+ ]
+}

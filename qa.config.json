@@ -1,0 +1,137 @@
+{
+  "project": "SFMC - Manual QA",
+  "aut": {
+    "name": "Salesforce Developer Edition org (Lightning)",
+    "url": "https://orgfarm-72bcd1bc89-dev-ed.develop.my.salesforce.com",
+    "build": "TBD",
+    "environment": "Developer Edition (non-production)"
+  },
+  "browsers": [
+    "chromium",
+    "msedge"
+  ],
+  "paths": {
+    "srs": "01_Requirements/TBD",
+    "requirements_xlsx": "01_Requirements/Requirements_List.xlsx",
+    "testcases_xlsx": "03_TestCases/TestCases_v1.xlsx",
+    "review_dir": "04_Review",
+    "screenshots_dir": "05_Execution/screenshots",
+    "results_dir": "05_Execution/results",
+    "defects_json": "05_Execution/defects.json",
+    "report_dir": "06_Reports",
+    "report_basename": "Test_Execution_Report",
+    "automation_dir": "07_Automation",
+    "status_file": "SESSION_STATUS.md"
+  },
+  "requirements_sheet": {
+    "sheet": "Requirements",
+    "id_col": "REQ_ID",
+    "module_col": "Module_Code",
+    "description_col": "Requirement Description",
+    "in_scope_col": "In_Scope"
+  },
+  "testcases_sheet": {
+    "sheet": "TestCases",
+    "columns": [
+      "TC_ID",
+      "Module",
+      "Req_ID",
+      "Scenario",
+      "Pre-conditions",
+      "Test Steps",
+      "Test Data",
+      "Expected Result",
+      "Priority",
+      "Type (+ve/-ve)",
+      "Actual Result",
+      "Status",
+      "Remarks"
+    ],
+    "keys": {
+      "tc_id": "TC_ID",
+      "module": "Module",
+      "req_id": "Req_ID",
+      "scenario": "Scenario",
+      "expected": "Expected Result",
+      "priority": "Priority",
+      "type": "Type (+ve/-ve)",
+      "actual": "Actual Result",
+      "status": "Status",
+      "remarks": "Remarks"
+    }
+  },
+  "conventions": {
+    "req_id_format": "REQ-{NNN}",
+    "tc_id_format": "TC_{MODULE}_{NNN}",
+    "defect_id_format": "DEF-{NN}",
+    "observation_id_format": "OBS-{NN}",
+    "status_values": [
+      "Pass",
+      "Fail",
+      "Blocked",
+      "Not Run"
+    ],
+    "type_values": [
+      "Positive",
+      "Negative",
+      "Boundary",
+      "Validation"
+    ],
+    "priority_values": [
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "severity_values": [
+      "Critical",
+      "Major",
+      "Minor",
+      "Trivial"
+    ]
+  },
+  "modules": [
+    { "code": "LGN", "name": "Login & Session" },
+    { "code": "NAV", "name": "Navigation & Home" },
+    { "code": "SRCH", "name": "Global Search" },
+    { "code": "LEAD", "name": "Leads" },
+    { "code": "ACC", "name": "Accounts" },
+    { "code": "CON", "name": "Contacts" },
+    { "code": "OPP", "name": "Opportunities" },
+    { "code": "CAMP", "name": "Campaigns" },
+    { "code": "RPT", "name": "Reports & Dashboards" },
+    { "code": "CHAT", "name": "Chatter" }
+  ],
+  "test_data": {
+    "unique_email_pattern": "qa.<object>.<ddMMHHmm>@example.com",
+    "unique_name_pattern": "QA_<Object>_<ddMMHHmm>",
+    "default_password": "see .env (STD_PASS)",
+    "account_source": "Test user created by the user in the Developer Edition org (log in manually; verification code)"
+  },
+  "execution": {
+    "run_first": [],
+    "run_last": ["TC_LGN_006", "TC_LGN_002", "TC_LGN_003", "TC_LGN_004", "TC_LGN_005", "TC_LGN_007"],
+    "needs_manual_check": {
+      "TC_LGN_001": "Login needs a verification code: the user logs in manually; executor only verifies the landing page.",
+      "TC_LGN_002": "Logged-out state required: run right after TC_LGN_006. Use the wrong password only once (lockout risk).",
+      "TC_LGN_003": "Logged-out state required: run after TC_LGN_002.",
+      "TC_LGN_004": "Logged-out state required: run after TC_LGN_003.",
+      "TC_LGN_005": "Logged-out state required: run after TC_LGN_004; do not submit the reset form.",
+      "TC_LGN_006": "Logs the user out: run FIRST in the run_last group (review F-07); TC_LGN_002-005 and TC_LGN_007 follow.",
+      "TC_LGN_007": "Runs last: opens a record URL while logged out, then the user logs in manually (verification code) and the executor checks the record opens.",
+      "TC_LEAD_020": "Needs a second active user (Q-06).",
+      "TC_CAMP_003": "Needs Marketing User on the test user (Q-02).",
+      "TC_CAMP_004": "Needs Marketing User (Q-02).",
+      "TC_CAMP_005": "Needs Marketing User (Q-02).",
+      "TC_CAMP_006": "Needs Marketing User (Q-02).",
+      "TC_CAMP_007": "Needs a Campaign, which needs Marketing User (Q-02)."
+    },
+    "session": "persistent - manual login with verification code in the Playwright MCP browser profile; never clear cookies or log out mid-run",
+    "reset_between_tcs": "Do NOT clear cookies (Salesforce session + verification code). Navigate to https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/page/home, press Escape to close any modal, wait for spinners to disappear.",
+    "known_noise": ["Console warnings from Lightning/Aura framework on page load (2-3 warnings, 0 errors observed on 2026-12-13)"]
+  },
+  "gates": {
+    "queries_answered_before_design": true,
+    "signoff_before_execution": true,
+    "smoke_batch_first": true
+  }
+}

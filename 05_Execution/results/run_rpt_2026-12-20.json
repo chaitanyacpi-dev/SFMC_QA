@@ -1,0 +1,100 @@
+{
+ "run": {
+  "id": "run_rpt_2026-12-20",
+  "date": "2026-12-20",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "TC_RPT_002-008"
+ },
+ "results": [
+  {
+   "tc_id": "TC_RPT_002",
+   "status": "Pass",
+   "actual": "Built the TC_RPT_001 report first (Reports > New Report > Leads > Start Report; added column Lead Status; Lead Source was already a column). Added filter Lead Status equals Open - Not Contacted (default filters Show Me = My leads and Create Date on or after Dec 13, 2026 kept), Group Rows by Lead Source, clicked Run. Run view 'New Leads Report': Total Records 132; groups 'Lead Source -' (121 records) and 'Web' (11), each with a Subtotal, Grand Total (132). Every rendered row had Lead Status 'Open - Not Contacted'.",
+   "remarks": "Rows render lazily, so the status check covers the rendered rows only. Report not saved yet.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_002.png"
+  },
+  {
+   "tc_id": "TC_RPT_003",
+   "status": "Pass",
+   "actual": "Created folder QA_Folder_20121536 (folder id 00lbm00000OYAK5AAP) and saved the report as QA_LeadRpt_20121536 in it (report 00Obm00000UHRs9EAH); after Save the report opened in run view with the new name. Reopened via Reports > All Folders > search QA_Folder_20121536 > folder (1 item) > QA_LeadRpt_20121536 (/lightning/r/Report/00Obm00000UHRs9EAH/view). Grouping intact: Lead Source group rows with subtotals, '-' (121), Total Records 132, Grand Total. Filter panel shows Show Me My leads, Create Date on or after Dec 13, 2026, Lead Status equals Open - Not Contacted.",
+   "remarks": "Deviation: the folder was created with the New Folder button inside the Save Report > Select Folder dialog of the report builder (not from Reports > New Folder) so the unsaved report from TC_RPT_002 was not lost. Same Salesforce folder dialog and result. The 'Web' group (11) was not re-read after reopening; the grouping and subtotal were present.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_003.png"
+  },
+  {
+   "tc_id": "TC_RPT_004",
+   "status": "Pass",
+   "actual": "New unsaved Leads report in the builder. Clicked Save: Save Report dialog opened with Report Name 'New Leads Report'. Cleared the name: the field showed the required-field message 'Enter a report name. Report names are required.' and the dialog's Save button turned grey (disabled); clicking it did nothing, no report was created and the builder stayed open. Cancelled the dialog and closed the builder (Close) without saving; Reports > Recent lists only QA_LeadRpt_20121536.",
+   "remarks": "Screenshot shows the dialog with the empty Report Name and disabled Save; the message text was read from the DOM (it is not visible in the screenshot because it only shows below the field after blur). The Report Unique Name field auto-filled with new_report_Tg2.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_004.png"
+  },
+  {
+   "tc_id": "TC_RPT_005",
+   "status": "Pass",
+   "actual": "New Leads report (Start Report), added filter Company / Account equals zzqx20121536 (default filters Show Me My leads and Create Date on or after Dec 13, 2026 kept), clicked Run. Run view showed Total Records 0 and the empty state 'No Results - No records returned. Try editing report filters.' (with hints 'Filter by scope', 'Set the Create Date filter to All Time', 'Edit other filters in the filter panel'). No error message. Report not saved.",
+   "remarks": "The Company field is labelled 'Company / Account' in the report builder. The filter value was typed by keyboard into the value box; it was not re-read after Apply, 0 records confirms it was applied. The report builder console showed many errors during this run (not in known_noise); none was tied to a visible failure.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_005.png"
+  },
+  {
+   "tc_id": "TC_RPT_006",
+   "status": "Pass",
+   "actual": "Created QA_RptDel_20121536 (new Leads report, Save, folder Private Reports; report 00Obm00000UHRtlEAH). In Reports > Private Reports (1 item) opened the row menu of QA_RptDel_20121536 > Delete; dialog 'Are you sure you want to delete this report?' > Delete. Toast 'Report was deleted.'; Private Reports then shows 'Nothing here yet'. Searching 'QA_' in All Reports no longer lists QA_RptDel_20121536, and QA_LeadRpt_20121536 is still listed.",
+   "remarks": "Recycle Bin not opened (the TC wording says 'to Recycle Bin'; not verified). Screenshot shows All Reports search results after the deletion.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_006.png"
+  },
+  {
+   "tc_id": "TC_RPT_007",
+   "status": "Pass",
+   "actual": "Dashboards > New Dashboard, name QA_Dash_20121536, folder Private Reports (default), Create (dashboard 01Zbm00000Buh8nEAB). Add Widget > Chart or Table > selected report QA_LeadRpt_20121536; preview showed the default horizontal bar chart (Record Count by Lead Source: '-' 121, Web 11); Add, Save, Done. Dashboard view shows the chart widget 'QA_LeadRpt_20121536' with bars '-' 121 and 'Web' 11, 'As of Dec 20, 2026, 1:47 PM'. Chart total 121 + 11 = 132; the report QA_LeadRpt_20121536 shows Total Records 132. Totals match.",
+   "remarks": "Wording differences vs the TC: the button is 'Add Widget' (not '+ Component') and the menu item is 'Chart or Table'. A 'Data Cloud Dashboards are here!' promo appeared on New Dashboard; closed with the X (Don't show this again not ticked).",
+   "screenshot": "05_Execution/screenshots/TC_RPT_007.png"
+  },
+  {
+   "tc_id": "TC_RPT_008",
+   "status": "Pass",
+   "actual": "Created Lead QA_RptLead_20121536 (Company QA Co 20121536, Lead Status Open - Not Contacted default, Lead Source Web, record 00Qbm000011IesLEAS), so it matches the report filters. Opened QA_Dash_20121536 (/lightning/r/Dashboard/01Zbm00000Buh8nEAB/view): before Refresh 'As of Dec 20, 2026, 1:47 PM', chart '-' 121 + Web 11 = 132. After clicking Refresh: 'As of Dec 20, 2026, 1:48 PM' (new timestamp), chart '-' 121 + Web 12 = 133, i.e. the new lead is included.",
+   "remarks": "Judgement: the first click on Refresh (about 1:47 PM, shortly after the lead was created) left the page unchanged (As of 1:47 PM, Web 11) after waiting about 45 seconds, and the page text kept saying 'Refreshing dashboard...'; the console logged the refresh click with the usual 'invalid or non-translated label ... refreshButtonClicked' error. A second click about a minute later updated the time to 1:48 PM and the count to Web 12 (toast 'Dashboard refreshed'). Result is recorded as Pass because the final state meets the expected result; the first-click behaviour may be a timing effect (same minute) or a product issue. Created lead is a QA_ record and is left in the org. Main-session review: the first click came in the same minute (1:47 PM) as the dashboard's last update; Salesforce allows a dashboard refresh about once per minute, which would explain it (not verified). Re-check the first-click behaviour when TC_RPT_008 is run again; if a click more than a minute after the last update is ignored, raise an observation.",
+   "screenshot": "05_Execution/screenshots/TC_RPT_008.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_RPT_003",
+   "object": "Report folder",
+   "name": "QA_Folder_20121536",
+   "id_or_url": "00lbm00000OYAK5AAP",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_RPT_003",
+   "object": "Report",
+   "name": "QA_LeadRpt_20121536",
+   "id_or_url": "00Obm00000UHRs9EAH",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_RPT_006",
+   "object": "Report",
+   "name": "QA_RptDel_20121536",
+   "id_or_url": "00Obm00000UHRtlEAH",
+   "deleted": true
+  },
+  {
+   "tc_id": "TC_RPT_007",
+   "object": "Dashboard",
+   "name": "QA_Dash_20121536",
+   "id_or_url": "01Zbm00000Buh8nEAB",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_RPT_008",
+   "object": "Lead",
+   "name": "QA_RptLead_20121536",
+   "id_or_url": "00Qbm000011IesLEAS",
+   "deleted": false
+  }
+ ]
+}

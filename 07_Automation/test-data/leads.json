@@ -1,0 +1,197 @@
+{
+  "TC_LEAD_001": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA Co {ts}",
+    "expectedStatus": "Open - Not Contacted",
+    "toastTemplate": "Lead \"{name}\" was created."
+  },
+  "TC_LEAD_002": {
+    "lastNameObject": "LeadFull",
+    "companyTemplate": "QA_Co_{ts}",
+    "emailTemplate": "qa.lead.{ts}@example.com",
+    "text": {
+      "First Name": "QA",
+      "Title": "Manager",
+      "Phone": "5551234567",
+      "Mobile": "5551234568",
+      "Fax": "5551234569",
+      "Website": "www.example.com",
+      "Annual Revenue": "100000",
+      "No. of Employees": "50",
+      "Street": "1 QA Street",
+      "City": "QA City",
+      "Zip/Postal Code": "94000",
+      "Current Generator(s)": "QA generator",
+      "SIC Code": "1234",
+      "Number of Locations": "3",
+      "Description": "QA full lead description"
+    },
+    "picklists": {
+      "Salutation": "Mr.",
+      "Lead Source": "Web",
+      "Industry": "Technology",
+      "Rating": "Hot"
+    },
+    "anyValuePicklists": [
+      "Product Interest",
+      "Primary"
+    ],
+    "country": "United States",
+    "state": "California",
+    "shown": {
+      "Title": "Manager",
+      "Phone": "(555) 123-4567",
+      "Mobile": "(555) 123-4568",
+      "Fax": "(555) 123-4569",
+      "Website": "www.example.com",
+      "Lead Source": "Web",
+      "Industry": "Technology",
+      "Rating": "Hot",
+      "Lead Status": "Open - Not Contacted",
+      "Annual Revenue": "$100,000",
+      "No. of Employees": "50",
+      "Address": "1 QA Street QA City, California 94000 United States",
+      "Current Generator(s)": "QA generator",
+      "SIC Code": "1234",
+      "Number of Locations": "3",
+      "Description": "QA full lead description"
+    }
+  },
+  "TC_LEAD_003": {
+    "company": "QA Co",
+    "fieldErrorLabel": "Last Name",
+    "fieldError": "Complete this field.",
+    "errorSummary": "We hit a snag.",
+    "errorSummaryFields": "Review the following fields"
+  },
+  "TC_LEAD_004": {
+    "lastNameObject": "Lead",
+    "fieldErrorLabel": "Company",
+    "fieldError": "Complete this field."
+  },
+  "TC_LEAD_005": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "status": "--None--",
+    "fieldErrorLabel": "Lead Status",
+    "fieldError": "Complete this field."
+  },
+  "TC_LEAD_006": {
+    "values": [
+      "--None--",
+      "Open - Not Contacted",
+      "Working - Contacted",
+      "Closed - Converted",
+      "Closed - Not Converted"
+    ],
+    "default": "Open - Not Contacted"
+  },
+  "TC_LEAD_007": {
+    "picklists": {
+      "Lead Source": [
+        "--None--",
+        "Web",
+        "Phone Inquiry",
+        "Partner Referral",
+        "Purchased List",
+        "Other"
+      ],
+      "Rating": [
+        "--None--",
+        "Hot",
+        "Warm",
+        "Cold"
+      ],
+      "Salutation": [
+        "--None--",
+        "Mr.",
+        "Ms.",
+        "Mrs.",
+        "Dr.",
+        "Prof.",
+        "Mx."
+      ]
+    }
+  },
+  "TC_LEAD_008": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "label": "Email",
+    "value": "qa.lead@@example",
+    "fieldError": "Enter a valid email address, such as name@email.com."
+  },
+  "TC_LEAD_009": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "label": "No. of Employees",
+    "value": "fifty",
+    "fieldError": "Enter a valid numeric value."
+  },
+  "TC_LEAD_011": {
+    "lastNameObject": "LeadMax",
+    "companyTemplate": "QA_Co_{ts}",
+    "maxLength": 80
+  },
+  "TC_LEAD_012": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "rating": "Warm",
+    "status": "Working - Contacted",
+    "toastTemplate": "Lead \"{name}\" was saved."
+  },
+  "TC_LEAD_013": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "title": "QA Analyst"
+  },
+  "TC_LEAD_014": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}",
+    "changedCompany": "Changed Co"
+  },
+  "TC_LEAD_015": {
+    "lastNameObject": "LeadDel",
+    "companyTemplate": "QA_Co_{ts}",
+    "toastTemplate": "Lead \"{name}\" was deleted."
+  },
+  "TC_LEAD_016": {
+    "listViews": [
+      "All Open Leads",
+      "My Unread Leads",
+      "Recently Viewed"
+    ]
+  },
+  "TC_LEAD_017": {
+    "lastNameObject": "Lead",
+    "companyTemplate": "QA_Co_{ts}"
+  },
+  "TC_LEAD_018": {
+    "selectedObjects": [
+      "LeadMass1",
+      "LeadMass2"
+    ],
+    "controlObject": "LeadCtrl",
+    "companyTemplate": "QA_Co_{ts}",
+    "before": "Open - Not Contacted",
+    "after": "Working - Contacted"
+  },
+  "TC_LEAD_019": {
+    "message": "Select at least one record and try again."
+  },
+  "TC_LEAD_021": {
+    "lastNameObject": "LeadConv",
+    "companyTemplate": "QA_ConvCo_{ts}",
+    "convertedStatus": "Closed - Converted",
+    "successHeading": "Your lead has been converted"
+  },
+  "TC_LEAD_022": {
+    "lastNameObject": "LeadConv2",
+    "companyTemplate": "QA_ConvCo2_{ts}",
+    "convertedStatus": "Closed - Converted"
+  },
+  "TC_LEAD_023": {
+    "accountObject": "AccConv",
+    "lastNameObject": "LeadConv3",
+    "convertedStatus": "Closed - Converted"
+  }
+}

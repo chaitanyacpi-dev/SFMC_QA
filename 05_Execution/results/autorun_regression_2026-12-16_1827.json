@@ -1,0 +1,554 @@
+{
+ "run": {
+  "id": "autorun_regression_2026-12-16_1827",
+  "date": "2026-12-16",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium (Playwright 1.66.0)",
+  "tool": "Playwright Test (automated)",
+  "executed_by": "Playwright automation suite 07_Automation",
+  "scope": "Automated regression run: 44 TCs, 1 worker(s), 10.4 min",
+  "extra_dirs": [
+   "07_Automation/playwright-report"
+  ],
+  "complete": true,
+  "skipped": [],
+  "tests_without_tc_id": []
+ },
+ "results": [
+  {
+   "tc_id": "TC_ACC_001",
+   "status": "Pass",
+   "actual": "Automated test passed (9.4s): Create Account with Account Name only.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_002",
+   "status": "Pass",
+   "actual": "Automated test passed (32.6s): Create Account with all fields.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_003",
+   "status": "Pass",
+   "actual": "Automated test passed (8.3s): Save Account with blank Account Name.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_005",
+   "status": "Pass",
+   "actual": "Automated test passed (24.9s): Edit and delete an Account.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_006",
+   "status": "Pass",
+   "actual": "Automated test passed (21.0s): Set Parent Account (hierarchy).",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_007",
+   "status": "Pass",
+   "actual": "Automated test passed (17.5s): Account cannot be its own parent.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_ACC_008",
+   "status": "Pass",
+   "actual": "Automated test passed (25.2s): Related Contacts and Opportunities on Account.",
+   "remarks": "07_Automation/tests/ui/account.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CAMP_001",
+   "status": "Pass",
+   "actual": "Automated test passed (3.6s): Non-marketing user cannot create Campaign (list).",
+   "remarks": "07_Automation/tests/ui/campaign.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_001",
+   "status": "Pass",
+   "actual": "Automated test passed (19.2s): Create Contact linked to an Account.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_002",
+   "status": "Pass",
+   "actual": "Automated test passed (8.3s): Create Contact without Account (private contact).",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_003",
+   "status": "Pass",
+   "actual": "Automated test passed (8.6s): Save Contact with blank Last Name.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "status": "Pass",
+   "actual": "Automated test passed (18.4s): Set 'Reports To' on Contact.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_005",
+   "status": "Pass",
+   "actual": "Automated test passed (17.5s): Edit and delete a Contact.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_006",
+   "status": "Pass",
+   "actual": "Automated test passed (7.5s): Invalid email on Contact.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_CON_007",
+   "status": "Pass",
+   "actual": "Automated test passed (14.2s): Invalid Birthdate on Contact.",
+   "remarks": "07_Automation/tests/ui/contact.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_001",
+   "status": "Pass",
+   "actual": "Automated test passed (9.9s): Create Lead with required fields only.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_002",
+   "status": "Pass",
+   "actual": "Automated test passed (32.8s): Create Lead with all fields.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_003",
+   "status": "Pass",
+   "actual": "Automated test passed (7.6s): Save Lead with Last Name blank.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_004",
+   "status": "Pass",
+   "actual": "Automated test passed (7.8s): Save Lead with Company blank.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_005",
+   "status": "Pass",
+   "actual": "Automated test passed (8.9s): Save Lead with Lead Status set to --None--.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_006",
+   "status": "Pass",
+   "actual": "Automated test passed (7.8s): Verify Lead Status picklist values.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_007",
+   "status": "Pass",
+   "actual": "Automated test passed (8.1s): Verify Lead Source, Rating, Salutation picklists.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_008",
+   "status": "Pass",
+   "actual": "Automated test passed (7.7s): Invalid email format on Lead.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_009",
+   "status": "Pass",
+   "actual": "Automated test passed (7.8s): Non-numeric value in No. of Employees.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_011",
+   "status": "Pass",
+   "actual": "Automated test passed (17.4s): Last Name maximum length (80 chars).",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_012",
+   "status": "Pass",
+   "actual": "Automated test passed (17.3s): Edit a Lead.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_013",
+   "status": "Pass",
+   "actual": "Automated test passed (14.8s): Inline edit a Lead field.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_014",
+   "status": "Pass",
+   "actual": "Automated test passed (15.4s): Cancel Lead edit discards changes.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_015",
+   "status": "Pass",
+   "actual": "Automated test passed (17.5s): Delete a Lead.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_016",
+   "status": "Pass",
+   "actual": "Automated test passed (8.3s): Switch Lead list views.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_017",
+   "status": "Pass",
+   "actual": "Automated test passed (10.4s): Search within the Lead list.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_018",
+   "status": "Pass",
+   "actual": "Automated test passed (27.6s): Mass Change Status on Leads.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_019",
+   "status": "Pass",
+   "actual": "Automated test passed (5.0s): Change Status with no lead selected.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_021",
+   "status": "Pass",
+   "actual": "Automated test passed (19.9s): Convert Lead creating Account, Contact and Opportunity.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_022",
+   "status": "Pass",
+   "actual": "Automated test passed (31.6s): Convert Lead without creating Opportunity.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LEAD_023",
+   "status": "Pass",
+   "actual": "Automated test passed (28.9s): Convert Lead into an existing Account.",
+   "remarks": "07_Automation/tests/ui/lead.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_LGN_001",
+   "status": "Pass",
+   "actual": "Automated test passed (5.0s): Login with valid credentials.",
+   "remarks": "07_Automation/tests/ui/login.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_001",
+   "status": "Pass",
+   "actual": "Automated test passed (2.3s): Navigation bar items are displayed.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_002",
+   "status": "Pass",
+   "actual": "Automated test passed (7.7s): Each nav tab opens its page.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_003",
+   "status": "Pass",
+   "actual": "Automated test passed (4.2s): App Launcher finds the Accounts item.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_004",
+   "status": "Pass",
+   "actual": "Automated test passed (2.4s): App Launcher search with no match.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_NAV_005",
+   "status": "Pass",
+   "actual": "Automated test passed (3.3s): Home page cards are displayed.",
+   "remarks": "07_Automation/tests/ui/nav.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_OPP_001",
+   "status": "Pass",
+   "actual": "Automated test passed (16.4s): Create Opportunity with required fields.",
+   "remarks": "07_Automation/tests/ui/opportunity.spec.js",
+   "screenshot": null
+  },
+  {
+   "tc_id": "TC_RPT_001",
+   "status": "Pass",
+   "actual": "Automated test passed (29.6s): Create and run a Leads report.",
+   "remarks": "07_Automation/tests/ui/report.spec.js",
+   "screenshot": null
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_ACC_001",
+   "object": "Any",
+   "name": "QA_*_16121817_owe (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_002",
+   "object": "Any",
+   "name": "QA_*_16121817_lgo (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_005",
+   "object": "Any",
+   "name": "QA_*_16121818_hzf (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_006",
+   "object": "Any",
+   "name": "QA_*_16121818_299 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_007",
+   "object": "Any",
+   "name": "QA_*_16121818_zou (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_ACC_008",
+   "object": "Any",
+   "name": "QA_*_16121819_p7i (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_001",
+   "object": "Any",
+   "name": "QA_*_16121819_obo (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_002",
+   "object": "Any",
+   "name": "QA_*_16121819_7l3 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_003",
+   "object": "Any",
+   "name": "QA_*_16121820_mfs (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_004",
+   "object": "Any",
+   "name": "QA_*_16121820_9y6 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_005",
+   "object": "Any",
+   "name": "QA_*_16121820_xdy (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_006",
+   "object": "Any",
+   "name": "QA_*_16121820_5um (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_CON_007",
+   "object": "Any",
+   "name": "QA_*_16121820_9lu (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_001",
+   "object": "Any",
+   "name": "QA_*_16121821_ysw (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_021",
+   "object": "Any",
+   "name": "QA_*_16121821_q3u (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_002",
+   "object": "Any",
+   "name": "QA_*_16121821_8cj (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_004",
+   "object": "Any",
+   "name": "QA_*_16121822_d1u (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_005",
+   "object": "Any",
+   "name": "QA_*_16121822_4e1 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_008",
+   "object": "Any",
+   "name": "QA_*_16121822_kvz (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_009",
+   "object": "Any",
+   "name": "QA_*_16121823_oq5 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_011",
+   "object": "Any",
+   "name": "QA_*_16121823_xy0 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_012",
+   "object": "Any",
+   "name": "QA_*_16121823_dqt (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_013",
+   "object": "Any",
+   "name": "QA_*_16121823_en5 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_014",
+   "object": "Any",
+   "name": "QA_*_16121824_d29 (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_015",
+   "object": "Any",
+   "name": "QA_*_16121824_v4x (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_017",
+   "object": "Any",
+   "name": "QA_*_16121824_e4y (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_018",
+   "object": "Any",
+   "name": "QA_*_16121824_k0j (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_022",
+   "object": "Any",
+   "name": "QA_*_16121825_aym (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_LEAD_023",
+   "object": "Any",
+   "name": "QA_*_16121825_ovm (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_NAV_004",
+   "object": "Any",
+   "name": "QA_*_16121826_5zb (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_OPP_001",
+   "object": "Any",
+   "name": "QA_*_16121826_g8u (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  },
+  {
+   "tc_id": "TC_RPT_001",
+   "object": "Any",
+   "name": "QA_*_16121827_m6b (names this test used; a record may not have been saved)",
+   "id_or_url": "",
+   "deleted": false
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "run": {
+  "id": "run_nav_2026-12-15",
+  "date": "2026-12-15",
+  "env": "Developer Edition (non-production)",
+  "build": "TBD",
+  "browser": "Chromium",
+  "tool": "Playwright MCP",
+  "executed_by": "Claude Code (test-executor)",
+  "scope": "Phase 5 full run - Navigation & Home (TC_NAV_002-008)"
+ },
+ "results": [
+  {
+   "tc_id": "TC_NAV_002",
+   "status": "Pass",
+   "actual": "Clicked every visible nav tab: Home /lightning/page/home, Chatter /lightning/page/chatter, Campaigns /lightning/o/Campaign/list, Leads /lightning/o/Lead/pipelineInspection (Lead Intelligence View), Contacts /lightning/o/Contact/pipelineInspection (Contact Intelligence View), Opportunities /lightning/o/Opportunity/list, Reports /lightning/o/Report/home, Dashboards /lightning/o/Dashboard/home. Under 'More': Accounts list (All Accounts) and a recent Account record opened. No error pages. Active-tab blue underline confirmed in screenshots for Home and Dashboards.",
+   "remarks": "Leads and Contacts open the Intelligence (pipeline inspector) view, not a plain list. Active state confirmed on all 8 tabs in a follow-up check the same day. Console on pipelineInspection pages: 1 error 'Refused to apply style ... sales_slds_base_component.css ... MIME type text/html' (possible observation).",
+   "screenshot": "05_Execution/screenshots/TC_NAV_002.png"
+  },
+  {
+   "tc_id": "TC_NAV_003",
+   "status": "Pass",
+   "actual": "App Launcher, searched 'Accounts', clicked Accounts. URL /lightning/o/Account/list, title 'Recently Viewed | Accounts | Salesforce'.",
+   "remarks": "App name stayed Marketing CRM Classic; no switch needed.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_003.png"
+  },
+  {
+   "tc_id": "TC_NAV_004",
+   "status": "Pass",
+   "actual": "App Launcher search 'zzqx15121535' showed 'Apps: No results' and 'Items: No results' (plus View All link); no error visible.",
+   "remarks": "A hidden dialog text 'Sorry to interrupt / CSS Error / Refresh' was found in the DOM when read via script but was not visible in the screenshot. Possible observation, linked to the CSS MIME console error.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_004.png"
+  },
+  {
+   "tc_id": "TC_NAV_005",
+   "status": "Pass",
+   "actual": "Home shows Quarterly Performance (CLOSED, OPEN (>70%), GOAL), Today's Events, Today's Tasks, Recent Records, Key Deals - Recent Opportunities, Assistant.",
+   "remarks": "Chart legend reads 'Closed + Open (>70%)'. Today's Tasks uses a curly apostrophe. Confirmed by full-page screenshot and heading text.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_005.png"
+  },
+  {
+   "tc_id": "TC_NAV_006",
+   "status": "Pass",
+   "actual": "Edit Goal pencil opened dialog (empty originally), entered 50000, Save. Goal showed GOAL $50,000 and a green goal line at 50K on the chart; same after page reload.",
+   "remarks": "Original goal value: blank (dialog empty, no goal line). Goal was left at $0 after NAV_007 (see NAV_007).",
+   "screenshot": "05_Execution/screenshots/TC_NAV_006.png"
+  },
+  {
+   "tc_id": "TC_NAV_007",
+   "status": "Fail",
+   "actual": "Dialog was prefilled with 50000 (from NAV_006). Typing 'abc' gave '50000b' (a and c filtered, b kept as billion shorthand); Save closed the dialog with no message and goal became $50,000,000,000,000. After clearing the field, 'abc' became 'b' and Save showed 'Enter a valid numeric value.' (goal unchanged). Typing 'xyz' was filtered to an empty field and Save did nothing, with no message.",
+   "remarks": "Expected (value rejected with validation message; goal unchanged) does not hold consistently: input filters letters silently, and k/m/b act as magnitude suffixes so appended letters change the goal. Expected result was assumed (Q-01); TC wording/test data likely needs revision (say whether field is cleared; avoid k/m/b). Goal was left at $0 after the run. Correction from triage: an empty goal can be saved (shown as --). Triage 2026-12-15: requirement gap, see OBS-03 and OBS-04.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_007.png"
+  },
+  {
+   "tc_id": "TC_NAV_008",
+   "status": "Fail",
+   "actual": "Opened Lead QA_Lead_13121120 then clicked Home. On first arrival Recent Records still showed the old list (without the lead); after a page reload QA_Lead_13121120 was first in Recent Records. Clicking it opened /lightning/r/Lead/00Qbm000010noO9EAI/view (QA_Lead_13121120).",
+   "remarks": "Status changed from Pass to Fail on review by the main session: the TC has no reload step, and the lead was not at the top of Recent Records on first arrival at Home; it appeared only after a page reload. Triage 2026-12-15: repeatable 4 of 4; requirement gap, see OBS-02.",
+   "screenshot": "05_Execution/screenshots/TC_NAV_008.png"
+  }
+ ],
+ "data": [
+  {
+   "tc_id": "TC_NAV_006",
+   "object": "Home setting",
+   "name": "Quarterly Performance goal (original blank; restored to blank after triage)",
+   "id_or_url": "/lightning/page/home",
+   "deleted": false
+  }
+ ]
+}

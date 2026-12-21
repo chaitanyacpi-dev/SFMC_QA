@@ -1,0 +1,17 @@
+{
+  "account": {
+    "object": "Acc",
+    "toastTemplate": "Account \"{name}\" was created."
+  },
+  "contact": {
+    "object": "Con",
+    "toastTemplate": "Contact \"{name}\" was created."
+  },
+  "opportunity": {
+    "object": "Opp",
+    "closeDateDaysFromToday": 30,
+    "stage": "Prospecting",
+    "expectedProbability": "10%",
+    "toastTemplate": "Opportunity \"{name}\" was created."
+  }
+}

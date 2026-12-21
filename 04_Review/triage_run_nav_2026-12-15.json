@@ -1,0 +1,27 @@
+[
+  {
+    "tc_id": "TC_NAV_007",
+    "classification": "Requirement gap / ambiguity",
+    "defect_id": "OBS-03, OBS-04",
+    "severity": null,
+    "reason": "Source: requirement REQ-005, no SRS: 'Goal with Edit Goal'. Nothing says how invalid input is handled, and the expected result is marked as assumed (Q-01). The result depends on what is typed: 50000 + abc saves $50,000,000,000,000; abc alone is rejected with 'Enter a valid numeric value.' and the goal is unchanged; xyz alone leaves the field empty and Save clears the goal. Correction to the run: an empty goal can be saved. Save seemed to do nothing for xyz most likely because it was the first click after the error (OBS-04); that sequence was reproduced.",
+    "tc_correction": {
+      "Test Steps": "1. On Home, click 'Edit Goal', clear the field, enter 50000, click Save.\n2. Click 'Edit Goal', clear the field, type abc, click Save.\n3. Click Cancel.",
+      "Test Data": "Goal: 50000, then abc (the field keeps only the b)",
+      "Expected Result": "Step 1: GOAL shows $50,000. Step 2: the dialog stays open with the message 'Enter a valid numeric value.' Step 3: GOAL is still $50,000."
+    },
+    "po_query": "Edit Goal on Home (REQ-005): (a) Are the k/m/b/t shortcuts wanted, so that 50000b is saved as $50,000,000,000,000 without a confirmation? (b) Should other letters be dropped silently, as now, or rejected with a message? (c) May a user save an empty goal, which clears it?"
+  },
+  {
+    "tc_id": "TC_NAV_008",
+    "classification": "Requirement gap / ambiguity",
+    "defect_id": "OBS-02",
+    "severity": null,
+    "reason": "Source: requirement REQ-005, no SRS: 'Home page shows ... Recent Records'. It does not say when the list must be up to date; the 'at the top' expectation is the TC's own. The behaviour is real and repeatable (4 of 4, with two Leads, an Opportunity and a Contact): the record is missing on return to Home, did not appear within 30 to 95 seconds, and appears after a reload or on the next Home visit. The card has no refresh.",
+    "tc_correction": {
+      "Test Steps": "1. Open Lead QA_Lead_<ts> (from TC_LEAD_001) and wait for it to load.\n2. Click the Home tab.\n3. Reload the page (F5).\n4. In Recent Records, click QA_Lead_<ts>.",
+      "Expected Result": "Step 3: QA_Lead_<ts> is at the top of 'Recent Records'. Step 4: that Lead record opens. (Before the reload the list may be out of date: OBS-02.)"
+    },
+    "po_query": "Home > Recent Records (REQ-005): must a record the user has just viewed be listed as soon as they return with the Home tab, or is it acceptable that it appears only after a reload or on the next Home visit? If it must be immediate, OBS-02 becomes a defect and TC_NAV_008 stays as written; if not, apply the proposed TC correction."
+  }
+]
