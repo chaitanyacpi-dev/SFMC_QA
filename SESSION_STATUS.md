@@ -39,8 +39,7 @@ This file is loaded into every message, so it holds only the current state, open
   - second user (`STD_USER`/`STD_PASS` in `.env`);
   - leftover QA_ records;
   - the 9 optional TCs (F-29, 30, 55, 56, 57);
-  - change the password that was shared in chat;
-  - push the qa-toolkit repo to GitHub (it is local only).
+  - change the password that was shared in chat.
 
 ## Next steps
 1. TC_CHAT_002, as the user decides.
@@ -76,8 +75,9 @@ This file is loaded into every message, so it holds only the current state, open
   - Names follow `QA_<Object>_<ddMMHHmm>`.
   - Don't "restore" application settings after a test without checking it is safe (DEF-02).
 - **Toolkit:**
-  - The agents and the `qa-*` skills live in `C:\Users\Ziddo\Projects\qa-toolkit` (git). `%USERPROFILE%\.claude` links to it.
-  - Change them there and commit; see its README.
+  - The agents and the `qa-*` skills live in `C:\Users\Ziddo\Projects\qa-toolkit` (git; private GitHub repo `chaitanyacpi-dev/qa-toolkit`). `%USERPROFILE%\.claude` links to it.
+  - Change them there, then commit and push; see its README.
+- **Git:** this project is the private repo `chaitanyacpi-dev/SFMC_QA` (`main`). Commit and push only when the user asks.
 
 ## Phases
 | # | Phase | Status |
