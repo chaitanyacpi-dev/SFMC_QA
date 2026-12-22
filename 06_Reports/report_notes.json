@@ -1,20 +1,19 @@
 {
   "execution_date": "2026-12-21",
   "tool": "Chromium · Playwright MCP",
-  "badge": "Re-run of 5 TCs after triage · 4 passed · 1 failed · 6 TCs still not run",
-  "summary": "run_rerun2_2026-12-21 re-ran the four TCs corrected after triage (TC_ACC_004, 009, 011, TC_CHAT_002) and TC_LEAD_024, whose failure triage could not reproduce. TC_ACC_004 passes: Type offers --None-- and the 7 standard values in order. TC_ACC_009 passes: both addresses show three lines with California and United States. TC_ACC_011 passes: with the same name, street and city the 'Similar Records Exist' alert has the expected text, View Duplicates lists only the first Account, and the duplicate is saved. TC_LEAD_024 passes: the converted Lead's view and edit URLs both redirect to the Contact ('Contact Owner'), and the Lead is not in All Open Leads, so OBS-06 did not recur. TC_CHAT_002 fails on a strict reading: after Like the button reads 'Liked', but the first reload straight afterwards showed 'Like' again; later loads show 'Liked', so the Like is stored. The comment step passes ('1 comment'). Overall the workbook now has 77 Pass, 4 Fail, 8 Blocked and 6 Not Run of 95 TCs.",
-  "confidence": "MEDIUM. All modules except the login and logout group (6 TCs) are executed and every failure so far is triaged except the new TC_CHAT_002 reload result. There is still no SRS, and many expected results are assumed (Q-01); 8 TCs are blocked by open queries.",
-  "deviations": "TC_CHAT_002 used a new post ('QA Chatter post 21121637') created as setup, because the post from TC_CHAT_001 was already liked and commented. The main session re-checked TC_CHAT_002 afterwards: 'Liked' on a fresh load and after 2 more reloads.",
+  "badge": "Re-run of TC_CHAT_002 after OBS-07 · 1 passed · 6 TCs still not run",
+  "summary": "run_chat2_2026-12-21 re-ran TC_CHAT_002 after the user approved logging the stale Like as OBS-07 and allowing a second reload in the test case. It passes: on a new post ('QA Chatter post 21122229') Like changed the button to 'Liked', the first reload already showed 'Liked' (no second reload was needed), and the comment 'QA comment 21122229' appears under the post with the user name and time, with '1 comment' on the post. The stale 'Like' recorded in OBS-07 did not appear this time. Overall the workbook now has 78 Pass, 3 Fail, 8 Blocked and 6 Not Run of 95 TCs; the 3 failures are TC_LEAD_010 (DEF-01), TC_NAV_007 (DEF-02) and TC_NAV_008 (Product Owner question on Recent Records).",
+  "confidence": "MEDIUM. All modules except the login and logout group (6 TCs) are executed and every failure is triaged. There is still no SRS, many expected results are assumed (Q-01), and 8 TCs are blocked by open queries.",
+  "deviations": "TC_CHAT_002 was changed before this run (second reload allowed, new post as pre-condition) with the user's approval; see 04_Review/correction_chat002_2026-12-21.json. OBS-07 was seen once (2026-12-21) and not in this run.",
   "recommendations": [
-    "TC_CHAT_002: decide whether the stale 'Like' on the first reload is an observation (same pattern as OBS-02) and add a wait or second load to the TC, or keep it Fail.",
-    "TC_LEAD_024: OBS-06 did not recur in this run either; consider closing it if the next run also passes.",
-    "DEF-02 (Home goal cannot be saved after it was cleared) blocks TC_NAV_007; it needs an administrator fix or a Product Owner decision.",
-    "Then run the login and logout group last (TC_LGN_006, 002 to 005, 007)."
+    "Keep OBS-07 open; close it if the stale 'Like' is not seen again in later Chatter runs.",
+    "TC_CHAT_002 can now be automated (it passed manually).",
+    "Run the login and logout group last (TC_LGN_006, 002 to 005, 007)."
   ],
   "risks": [
     {"item": "DEF-02: once the Home goal has been cleared, no new goal can be saved", "impact": "The user cannot set a quarterly goal from the UI; no workaround", "action": "Owner: Salesforce admin / Product Owner"},
     {"item": "DEF-01: large Annual Revenue values are changed on entry and saved changed", "impact": "Lead Annual Revenue above about 9 quadrillion is stored wrongly without a warning", "action": "Owner: Product Owner – decide whether a lower maximum should be enforced"},
-    {"item": "TC_CHAT_002: the first reload after a Like can show the old state", "impact": "A user may think the Like was lost; it is stored", "action": "Owner: QA – decide observation vs TC change with the user"}
+    {"item": "OBS-07: the first reload after a Like can show the old state", "impact": "A user may think the Like was lost; it is stored", "action": "Owner: QA – watch in later runs"}
   ],
-  "footer": "Source: 05_Execution/results/run_rerun2_2026-12-21.json. Records created: Accounts QA_AccAddr_21121631 and QA_AccDup_21121635 (two), Chatter post 'QA Chatter post 21121637' with comment 'QA comment 21121637'."
+  "footer": "Source: 05_Execution/results/run_chat2_2026-12-21.json. Records created: Chatter post 'QA Chatter post 21122229' with comment 'QA comment 21122229'."
 }

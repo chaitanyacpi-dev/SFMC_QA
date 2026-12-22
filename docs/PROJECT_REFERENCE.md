@@ -52,10 +52,11 @@ Run files are in `05_Execution\results\`. Counts per run are also in `06_Reports
 | `autorun_regression_2026-12-20_1336` | 53 automated TCs | 53 Pass | Not applied to the workbook; nothing needed healing |
 | `run_srch_2026-12-20` | TC_OPP_011, TC_SRCH_001–008 | 9 Pass | – (TC_OPP_011 toast re-checked by the main session; TC_SRCH_003 is a wording judgement) |
 | `run_rpt_2026-12-20` | TC_RPT_002–008 | 7 Pass | – (TC_RPT_008: first Refresh click ignored, second worked; probably the once-a-minute refresh limit, re-check at the next run) |
-| `run_chat_2026-12-21` | TC_CHAT_001–003 | 2 Pass, 1 Fail | TC_CHAT_002: no like count shown ("Liked" state and comment work); not triaged yet |
+| `run_chat_2026-12-21` | TC_CHAT_001–003 | 2 Pass, 1 Fail | TC_CHAT_002: no like count shown ("Liked" state and comment work); triaged 2026-12-21 as a test-case error |
 | `run_rerun_2026-12-21` | TC_LEAD_010, 024, 025, TC_NAV_007 (corrected TCs) | 1 Pass, 3 Fail | TC_LEAD_025 Pass. TC_LEAD_010: DEF-01 (17 digits changed; 18 nines become 1E18 and are refused). TC_LEAD_024: converted Lead's edit URL opens a Lead edit form. TC_NAV_007: goal save gave "internal error" twice. Triaged 2026-12-21: DEF-02, OBS-06 |
 | `run_acc_2026-12-15` / `run_chat_2026-12-21` failures | TC_ACC_004, 009, 011, TC_CHAT_002 | Triaged 2026-12-21 | All four are test-case errors; corrections applied 2026-12-21 |
-| `run_rerun2_2026-12-21` | TC_ACC_004, 009, 011, TC_LEAD_024, TC_CHAT_002 | 4 Pass, 1 Fail | TC_CHAT_002: first reload after Like showed 'Like' (later loads 'Liked'); needs a decision. TC_LEAD_024 passed (OBS-06 not seen) |
+| `run_rerun2_2026-12-21` | TC_ACC_004, 009, 011, TC_LEAD_024, TC_CHAT_002 | 4 Pass, 1 Fail | TC_CHAT_002: first reload after Like showed 'Like' (later loads 'Liked'); logged as OBS-07. TC_LEAD_024 passed (OBS-06 not seen) |
+| `run_chat2_2026-12-21` | TC_CHAT_002 (changed: second reload allowed) | 1 Pass | User decision: stale Like logged as OBS-07. First reload already showed 'Liked' (OBS-07 not seen). Created post 'QA Chatter post 21122229' with comment 'QA comment 21122229' |
 
 The audit and drill runs of 2026-12-20 are not in the log (they cannot be recorded).
 

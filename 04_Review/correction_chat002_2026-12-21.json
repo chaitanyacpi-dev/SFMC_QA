@@ -1,0 +1,11 @@
+[
+  {
+    "tc_id": "TC_CHAT_002",
+    "classification": "test-case change approved by the user: second page load, OBS-07",
+    "tc_correction": {
+      "Pre-conditions": "Logged in; a new post 'QA Chatter post <ts>' created as in TC_CHAT_001 (a post that is not liked and has no comments).",
+      "Test Steps": "1. Click Like on the post.\n2. Reload the page and look at the Like button. If it shows 'Like', wait 10 seconds and reload once more.\n3. Add a comment and submit.",
+      "Expected Result": "Step 1: the Like button changes to 'Liked'. Step 2: the button shows 'Liked' after the first reload, or after the second at the latest (the first reload can still show 'Like', see OBS-07); record which reload showed 'Liked'. Step 3: the comment appears under the post with the user name and time, and the post shows '1 comment'."
+    }
+  }
+]

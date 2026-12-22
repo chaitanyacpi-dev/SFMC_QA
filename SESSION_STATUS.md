@@ -1,25 +1,23 @@
 # SFMC QA – Session Status (Handoff)
 
-**Last updated:** 2026-12-21 (status file shortened; QA toolkit put under git; 3 new skills)
+**Last updated:** 2026-12-21 (TC_CHAT_002 Pass; the 3 failing TCs put on hold)
 
 This file is loaded into every message, so it holds only the current state, open decisions, next steps and rules. Keep it under about 100 lines.
 - **Live numbers** (progress per module, failing TCs with defect IDs, defects, recent runs): `/qa-status`.
 - **Background** (application, org facts, standards, environment, automation details, run history with triage notes, open queries): `docs\PROJECT_REFERENCE.md`. Read only the section you need, and move detail there instead of adding it here.
 
 ## Current state
-- **Phase 5, the full manual run, is in progress.** Every module has run except the login and logout group. On 2026-12-21 the workbook stood at **Pass 77, Fail 4, Blocked 8, Not Run 6** (95 TCs).
-- **Fail:**
+- **Phase 5, the full manual run, is in progress.** Every module has run except the login and logout group. On 2026-12-21 the workbook stood at **Pass 78, Fail 3, Blocked 8, Not Run 6** (95 TCs).
+- **Fail (all 3 ON HOLD since 2026-12-21 at the user's request: no re-run or triage until the defect is fixed or the PO answers; status stays Fail; noted in Remarks):**
   - TC_LEAD_010: DEF-01.
   - TC_NAV_007: DEF-02, Major. The Home goal can't be saved after it was cleared; our 2026-12-15 clean-up caused it.
   - TC_NAV_008: waits for the PO's answer on Recent Records (OBS-02).
-  - TC_CHAT_002: the first reload after Like shows "Like"; later loads show "Liked". Waits for the user's decision.
 - **Blocked:** TC_CAMP_003–007 (Q-02, Marketing User), TC_LEAD_020 and TC_ACC_010 (Q-06, second user), TC_OPP_008 (Q-05).
-- **Triage** of all failures so far is in `04_Review\triage_*.json`; the latest is `triage_full_2026-12-21.json`. Its 4 approved corrections are applied and re-run.
+- **Triage** of all failures so far is in `04_Review\triage_*.json`; the latest is `triage_full_2026-12-21.json`. Its 4 approved corrections are applied and re-run. TC_CHAT_002 was changed once more (second reload allowed, OBS-07) and passed on 2026-12-21.
 - **Automation:** 53 of 95 TCs. The last regression passed 53/53 on 2026-12-20. Self-healing locators are on.
-- **Reports:** 13 of at most 30 executions are in the log; the latest is `run_rerun2_2026-12-21`.
+- **Reports:** 14 of at most 30 executions are in the log; the latest is `run_chat2_2026-12-21`.
 
 ## Waiting for the user
-- **TC_CHAT_002:** log the stale Like as OBS-07, add a second page load to the TC and re-run; or keep it Fail.
 - **Open queries:**
   - Q-01: no SRS; confirm the derived requirements.
   - Q-02: enable Marketing User.
@@ -42,14 +40,13 @@ This file is loaded into every message, so it holds only the current state, open
   - change the password that was shared in chat.
 
 ## Next steps
-1. TC_CHAT_002, as the user decides.
-2. **Last:** the run_last group TC_LGN_006, 002–005, 007. It logs out. TC_LGN_002 uses a wrong password once only. TC_LGN_007 needs the user to log in. Tell the user before starting.
-3. TC_CAMP_003–007 once Marketing User is enabled. After that, the TC_CAMP_001/002 scripts need a non-marketing user.
-4. **Automation candidates:**
+1. **Last:** the run_last group TC_LGN_006, 002–005, 007. It logs out. TC_LGN_002 uses a wrong password once only. TC_LGN_007 needs the user to log in. Tell the user before starting.
+2. TC_CAMP_003–007 once Marketing User is enabled. After that, the TC_CAMP_001/002 scripts need a non-marketing user.
+3. **Automation candidates:**
    - TC_OPP_011, TC_SRCH_001–008 and TC_RPT_002–006 (RPT_007/008 stay manual);
-   - CHAT once it passes.
-5. **TC wording fixes still to apply:** listed under "Automation details" in the reference.
-6. Final report after the full run.
+   - TC_CHAT_001–003 (all pass now).
+4. **TC wording fixes still to apply:** listed under "Automation details" in the reference.
+5. Final report after the full run.
 
 ## Working rules
 - **Each run:**
@@ -86,9 +83,9 @@ This file is loaded into every message, so it holds only the current state, open
 | 2 | Analysis | 🟡 Q-01 to Q-06 open |
 | 3 | Test cases | ✅ 95 TCs, signed off 2026-12-15 |
 | 4 | Review | 🟡 Major fixes applied 2026-12-13; Minor/Suggestion findings open |
-| 5 | Execution | 🟡 All modules except the login/logout group; triage up to date except TC_CHAT_002 |
+| 5 | Execution | 🟡 All modules except the login/logout group; triage up to date |
 | 6 | Reports | 🟡 One per execution; final report after the full run |
 | 7 | Automation | 🟡 53 of 95 TCs (`07_Automation\README.md`) |
 
 ## How to resume
-> "Read SESSION_STATUS.md and resume Phase 5: decide TC_CHAT_002, then run the login and logout group" (run `/qa-mcp-login` first if the MCP browser shows the login page).
+> "Read SESSION_STATUS.md and resume Phase 5: run the login and logout group" (run `/qa-mcp-login` first if the MCP browser shows the login page).

@@ -164,5 +164,24 @@
     "browser": "Chromium",
     "date": "2026-12-21",
     "evidence": "05_Execution/screenshots/TC_LEAD_024_rerun.png, 05_Execution/screenshots/TC_LEAD_024_repro.png"
+  },
+  {
+    "id": "OBS-07",
+    "type": "Observation",
+    "tc": "TC_CHAT_002",
+    "req_id": "REQ-024",
+    "module": "Chatter",
+    "title": "Chatter: the first page reload right after clicking Like can show the post as not liked ('Like'); later loads show 'Liked'",
+    "steps": "1. Chatter: create a new post 'QA Chatter post <ts>'.\n2. Click Like on the post; the button changes to 'Liked'.\n3. Reload the page straight away and wait for the feed to load.\n4. Look at the Like button of the post; reload again after about 10 seconds.",
+    "expected": "After the reload the post still shows 'Liked', because the Like was saved. Source: requirement REQ-024 (no SRS): users can like and comment on posts.",
+    "actual": "Re-run 2026-12-21 about 16:37 local (run_rerun2_2026-12-21, post 'QA Chatter post 21121637'): after Like the button read 'Liked'. The first reload (waited 6 s, then 8 s more) showed 'Like' again. A second reload and a fresh navigation to Chatter showed 'Liked'. The main session re-checked afterwards: 'Liked' on a fresh load and after 2 more reloads, so the Like is stored and only the first reload shows the old state. Same pattern as OBS-02 (Home cards show a stored list). Seen once; not yet repeated.\nRe-run 2026-12-21 about 22:29 local (run_chat2_2026-12-21, post 'QA Chatter post 21122229'): the first reload already showed 'Liked'; not seen this time.",
+    "severity": "Minor",
+    "classification": "Observation (stale display after reload; the Like is saved)",
+    "status": "Open",
+    "env": "Developer Edition (non-production)",
+    "build": "TBD",
+    "browser": "Chromium",
+    "date": "2026-12-21",
+    "evidence": "05_Execution/screenshots/TC_CHAT_002.png"
   }
 ]

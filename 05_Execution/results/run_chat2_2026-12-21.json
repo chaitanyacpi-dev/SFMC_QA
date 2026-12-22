@@ -1,0 +1,10 @@
+{
+ "run": {"id": "run_chat2_2026-12-21", "date": "2026-12-21", "env": "Developer Edition (non-production)", "build": "TBD", "browser": "Chromium", "tool": "Playwright MCP", "executed_by": "Claude Code (test-executor)", "scope": "TC_CHAT_002 (corrected, re-run)"},
+ "results": [
+  {"tc_id": "TC_CHAT_002", "status": "Pass", "actual": "Setup: new post 'QA Chatter post 21122229' created on /lightning/page/chatter. Step 1: Like clicked, button read 'Liked'. Step 2: first reload straight after (feed loaded, waited 8 s): button read 'Liked' (no second reload needed; the stale 'Like' of OBS-07 did not appear this time). Step 3: comment 'QA comment 21122229' submitted; it shows under the post with 'chaitanya sambu' and 'a few seconds ago'; the post shows '1 comment' (and '1 view').", "remarks": "Liked on the FIRST reload. Only one run, so the intermittent stale state (OBS-07) is neither confirmed nor ruled out. The comment box opens below the post and its submit button (cuf-commentSubmit) sits outside the article role in the accessibility tree; an earlier attempt with a wrong Share selector aborted before posting and left only an unsent draft (page reloaded, nothing created).", "screenshot": "05_Execution/screenshots/TC_CHAT_002.png"}
+ ],
+ "data": [
+  {"tc_id": "TC_CHAT_002", "object": "Chatter post", "name": "QA Chatter post 21122229", "id_or_url": "https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/page/chatter (feed item id not captured)", "deleted": false},
+  {"tc_id": "TC_CHAT_002", "object": "Chatter comment", "name": "QA comment 21122229", "id_or_url": "on post QA Chatter post 21122229", "deleted": false}
+ ]
+}
