@@ -14,6 +14,9 @@ Only automate TCs that **passed manually** (see the `/qa-automate` skill). Never
   login.js                 npm run login: visible login window, for when a verification code is needed
   .auth/state.json         Salesforce session (storageState) - NOT committed, never copy/print it
   record.js                run tests, then write the run file and publish the report
+  cleanup.js               deletes leftover QA_ test records through the REST API (dry run unless --apply)
+  utils/cleanup-core.js    the keep/delete rules of cleanup.js (unit-tested)
+  test-data/cleanup-keep.json  records cleanup.js must never delete (ID or QA_ name + reason)
   reporters/run-file-reporter.js   builds the run file (active only under record.js)
   reporters/healing-reporter.js    lists healed locators at the end of a run
   utils/healing.js         self-healing locators: heal(), findNow(), standard fallbacks (fallbacksFor)
@@ -32,7 +35,7 @@ Only automate TCs that **passed manually** (see the `/qa-automate` skill). Never
   fixtures/test-fixtures.js  `test` with page objects + `data` (unique names) + beforeunload handling
   test-data/*.json         per-module data/templates (no accounts, no credentials)
   tests/ui/<module>.spec.js  one spec per module
-  tests/unit/              offline tests of utils/healing.js (playwright.unit.config.js, no Salesforce)
+  tests/unit/              offline tests of utils/healing.js and utils/cleanup-core.js (playwright.unit.config.js, no Salesforce)
   tests/api/               placeholder (needs an OAuth token; not set up)
 ```
 
@@ -131,6 +134,31 @@ reports and adds the run to `06_Reports/history/index.html`. The workbook is not
 - The run file's `data` lists the timestamp suffix of each test's records, for cleanup.
 
 Failures keep a screenshot and a trace (`test-results/`, linked from the HTML report).
+
+## Test-data cleanup
+
+The tests never delete what they create, so QA_ records pile up. The Developer Edition org has only 5 MB of
+data storage. Run the cleanup from time to time, for example before a regression:
+
+| Command | What it does |
+|---|---|
+| `npm.cmd run cleanup` | **dry run**: shows how many records would be deleted and kept, and why. Deletes nothing |
+| `node cleanup.js --list` | dry run that also lists every record |
+| `npm.cmd run cleanup:apply` | deletes, then writes a log to `05_Execution/cleanup/cleanup_<date>.json` |
+| `node cleanup.js --apply --keep-days=7` | keeps the last 7 days instead of 3 |
+
+It handles Leads, Contacts, Opportunities and Accounts (not reports, dashboards or Chatter posts). It uses the
+automation's own session (`.auth/state.json`; logs in again from `.env` if it expired) and **never deletes**:
+- anything outside a Developer Edition or sandbox org (it refuses to run);
+- records whose name (Leads and Contacts: Last Name) does not start with `QA_`, or that another user created;
+- records whose ID or QA_ name appears in `SESSION_STATUS.md`, `docs/PROJECT_REFERENCE.md`, `defects.json`,
+  `04_Review/*.json`, the manual run files `05_Execution/results/run_*.json` or `test-data/cleanup-keep.json`;
+- records created in the last 3 days (`--keep-days`);
+- an Account with a Contact or Opportunity that is kept (deleting an Account deletes its children too), and the
+  records a kept converted Lead was converted into.
+
+Deleted records stay in the Salesforce Recycle Bin for 15 days; the log lists their IDs. More than 2000 at once
+is refused (`--max`). To protect a record, add it to `test-data/cleanup-keep.json`.
 
 ## Automated test cases
 

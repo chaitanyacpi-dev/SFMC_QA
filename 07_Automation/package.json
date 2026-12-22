@@ -5,6 +5,8 @@
   "description": "Playwright (JavaScript, Page Object Model) regression suite for the SFMC QA project - Salesforce Developer Edition, Lightning app 'Marketing CRM Classic'.",
   "scripts": {
     "login": "node login.js",
+    "cleanup": "node cleanup.js",
+    "cleanup:apply": "node cleanup.js --apply",
     "record:smoke": "node record.js --label=smoke --grep @smoke",
     "record:regression": "node record.js --label=regression --project=ui",
     "test": "playwright test",

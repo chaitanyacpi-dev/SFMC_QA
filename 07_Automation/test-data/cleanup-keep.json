@@ -1,0 +1,11 @@
+{
+  "_about": "Records cleanup.js must never delete, in addition to those named in docs, status, defects, triage and manual run files. Add an ID or a full QA_ name with the reason.",
+  "keep": [
+    { "id": "00Qbm000010noO9EAI", "name": "QA_Lead_13121120", "reason": "TC_LEAD_001 lead; used by TC_LEAD_013/014/016, TC_SRCH_007/008, TC_NAV_008" },
+    { "id": "001bm00003T6VlIAAV", "name": "QA_Acc_13121121B", "reason": "TC_ACC_001 account; used by TC_LGN_007, TC_ACC_010" },
+    { "id": "003bm00002FLpYvAAL", "name": "QA_Con_13121123", "reason": "TC_CON_001 contact; used by TC_SRCH_005" },
+    { "id": "006bm00000dFaSvAAK", "name": "QA_Opp_13121123", "reason": "TC_OPP_001 opportunity; used by TC_SRCH_006" },
+    { "name": "QA_Co_13121124", "reason": "converted-lead account from the smoke run" },
+    { "name": "QA_RptLead_20121536", "reason": "lead of the Reports run (TC_RPT_003, 007, 008)" }
+  ]
+}

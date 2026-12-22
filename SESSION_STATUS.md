@@ -35,7 +35,6 @@ This file is loaded into every message, so it holds only the current state, open
 - **Other decisions:**
   - enable Marketing User;
   - second user (`STD_USER`/`STD_PASS` in `.env`);
-  - leftover QA_ records;
   - the 9 optional TCs (F-29, 30, 55, 56, 57);
   - change the password that was shared in chat.
 
@@ -71,6 +70,7 @@ This file is loaded into every message, so it holds only the current state, open
   - Emails go only to `@example.com`.
   - Names follow `QA_<Object>_<ddMMHHmm>`.
   - Don't "restore" application settings after a test without checking it is safe (DEF-02).
+  - Leftover QA_ records: `npm.cmd run cleanup` in `07_Automation` (dry run), then `cleanup:apply` (backs up, then deletes) with the user's OK. First run 2026-12-22: 256 deleted. To protect a record, add it to `test-data\cleanup-keep.json`.
 - **Toolkit:**
   - The agents and the `qa-*` skills live in `C:\Users\Ziddo\Projects\qa-toolkit` (git; private GitHub repo `chaitanyacpi-dev/qa-toolkit`). `%USERPROFILE%\.claude` links to it.
   - Change them there, then commit and push; see its README.
