@@ -21,7 +21,9 @@
     "report_dir": "06_Reports",
     "report_basename": "Test_Execution_Report",
     "automation_dir": "07_Automation",
-    "status_file": "SESSION_STATUS.md"
+    "mcp_tmp_dir": "05_Execution/mcp_tmp",
+    "status_file": "SESSION_STATUS.md",
+    "reference_file": "docs/PROJECT_REFERENCE.md"
   },
   "requirements_sheet": {
     "sheet": "Requirements",
@@ -128,6 +130,19 @@
     "session": "persistent - manual login with verification code in the Playwright MCP browser profile; never clear cookies or log out mid-run",
     "reset_between_tcs": "Do NOT clear cookies (Salesforce session + verification code). Navigate to https://orgfarm-72bcd1bc89-dev-ed.develop.lightning.force.com/lightning/page/home, press Escape to close any modal, wait for spinners to disappear.",
     "known_noise": ["Console warnings from Lightning/Aura framework on page load (2-3 warnings, 0 errors observed on 2026-12-13)"]
+  },
+  "mcp_login": {
+    "url": "https://orgfarm-72bcd1bc89-dev-ed.develop.my.salesforce.com/",
+    "roles": { "admin": { "user_env": "ADMIN_USER", "pass_env": "ADMIN_PASS" } },
+    "username_selector": "#username",
+    "password_selector": "#password",
+    "submit_selector": "#Login",
+    "dismiss_links": ["Remind Me Later"],
+    "success_url_contains": "/lightning/",
+    "success_selector": "one-appnav, .appName",
+    "verify_url_pattern": "verification|identity",
+    "verify_text": "Verify Your Identity",
+    "error_selector": "#error"
   },
   "gates": {
     "queries_answered_before_design": true,
