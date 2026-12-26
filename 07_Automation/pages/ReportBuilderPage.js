@@ -24,7 +24,8 @@ class ReportBuilderPage extends BasePage {
     this.runButton = heal('button "Run"', this.frameButton('Run'), this.frame.locator('#runReport'));
     // Run view header metric: <li><div class="metricsTitle">Total Records</div> ... 16</li>
     this.totalRecords = this.frame.locator('.metrics-widget li').filter({ hasText: 'Total Records' }).filter({ visible: true }).first();
-    this.resultTable = this.frame.locator('table').filter({ visible: true }).first();
+    // The grid is split into several tables (the first holds only the empty corner cell), so take the headers from all of them.
+    this.headerCells = this.frame.locator('th[data-column-name]').filter({ visible: true });
   }
 
   /** A visible button inside the report builder iframe, by exact text. */
@@ -74,8 +75,8 @@ class ReportBuilderPage extends BasePage {
 
   /** Column headers in the report preview / result table. */
   async columnHeaders() {
-    await this.resultTable.locator('th').first().waitFor({ state: 'visible' });
-    const headers = await this.resultTable.locator('th').allInnerTexts();
+    await this.headerCells.first().waitFor({ state: 'visible' });
+    const headers = await this.headerCells.allInnerTexts();
     return headers.map((h) => h.replace(/\s+/g, ' ').replace(/Sort.*$/i, '').trim()).filter(Boolean);
   }
 
