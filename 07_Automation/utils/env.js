@@ -2,7 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const ENV_FILE = path.join(__dirname, '..', '..', '.env');
+// QA_ENV_FILE: used by Jenkins, whose workspace has no .env.
+const ENV_FILE = process.env.QA_ENV_FILE || path.join(__dirname, '..', '..', '.env');
 if (fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 
 const LOGIN_URL = process.env.AUT_URL || 'https://orgfarm-72bcd1bc89-dev-ed.develop.my.salesforce.com';

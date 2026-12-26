@@ -3,7 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const STORAGE_STATE = path.join(__dirname, '..', '.auth', 'state.json');
+// SF_STORAGE_STATE: Jenkins uses this same file in place, not a copy.
+const STORAGE_STATE = process.env.SF_STORAGE_STATE || path.join(__dirname, '..', '.auth', 'state.json');
 
 /**
  * The saved state without its session cookies: logged out, but still a browser Salesforce recognises,

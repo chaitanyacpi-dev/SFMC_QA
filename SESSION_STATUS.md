@@ -15,6 +15,7 @@ This file is loaded into every message, so it holds only the current state, open
 - **Blocked:** TC_CAMP_003–007 (Q-02, Marketing User), TC_LEAD_020 and TC_ACC_010 (Q-06, second user), TC_OPP_008 (Q-05).
 - **Triage** of all failures so far is in `04_Review\triage_*.json`; the latest is `triage_full_2026-12-21.json`. Its 4 approved corrections are applied and re-run. TC_CHAT_002 was changed once more (second reload allowed, OBS-07) and passed on 2026-12-21.
 - **Automation:** 53 of 95 TCs. The last regression passed 53/53 on 2026-12-20. Self-healing locators are on.
+- **Jenkins CI:** installed 2026-12-25 on this PC, http://localhost:8080, job SFMC_QA. Use and rules: `jenkins\README.md`. Don't run a smoke or regression build during a manual run.
 - **Reports:** 14 of at most 30 executions are in the log; the latest is `run_chat2_2026-12-21`.
 
 ## Waiting for the user

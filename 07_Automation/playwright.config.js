@@ -23,6 +23,7 @@ module.exports = defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ...(process.env.CI ? [['junit', { outputFile: 'ci-results/ui.xml' }]] : []), // for Jenkins
     ['./reporters/healing-reporter.js'], // prints healed locators, if any
     ['./reporters/run-file-reporter.js'], // active only under record.js
   ],
